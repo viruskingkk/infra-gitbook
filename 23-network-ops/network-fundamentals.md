@@ -1,5 +1,27 @@
 # TCP/IP、VLAN、Routing、DNS、NAT 與 Firewall
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| VLAN | Virtual Local Area Network | 虛擬區域網路；二層邏輯分隔。 | 同一交換器劃分管理與應用網。 |
+| TCP | Transmission Control Protocol | 具連線、可靠與有序位元組傳輸的協定。 | HTTPS、DB 連線。 |
+| NAT | Network Address Translation | 網路位址轉換；改寫封包 IP 等資訊。 | 私有 VM 經 NAT 連外。 |
+| CIDR | Classless Inter-Domain Routing | 無類別網域間路由；使用前綴長度表示 IP 網段。 | /24 包含 256 個 IPv4 位址，實際可用數另計。 |
+| LAN | Local Area Network | 區域網路；有限範圍內的連接。 | 機房內網。 |
+| WAN | Wide Area Network | 廣域網路；連接不同地理位置的網路。 | 跨機房或跨雲專線。 |
+| L2 | Layer 2 / Data Link Layer | 資料鏈結層；在本地鏈路以 MAC 等資訊傳輸。 | Ethernet、VLAN、交換器。 |
+| L3 | Layer 3 / Network Layer | 網路層；以 IP 與路由跨網段傳輸。 | Router、IP route。 |
+| UDP | User Datagram Protocol | 無連線的資料報協定，不保證傳遞或順序。 | 常見 DNS 查詢。 |
+| DNS | Domain Name System | 網域名稱系統；將名稱解析為 IP 等紀錄。 | app.example.com 對應服務入口。 |
+| ACL | Access Control List | 存取控制清單；定義哪些來源或身份可執行特定操作。 | 防火牆規則或 Redis ACL。 |
+| TLS | Transport Layer Security | 傳輸層安全；提供加密與對端驗證等能力。 | HTTPS 使用 TLS。 |
+| HTTP | Hypertext Transfer Protocol | 應用層請求與回應協定。 | 502、503、504 需追查產生層級。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 封包從應用程式經作業系統與網路設備到達目標；故障排查需逐層縮小範圍。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

@@ -1,5 +1,21 @@
 # CDN、WAF、Origin 與流量保護
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Origin | Origin server | 來源站；提供原始內容或應用回應的服務。 | 限制只能由核准 CDN/Proxy 存取。 |
+| CDN | Content Delivery Network | 內容傳遞網路；讓可快取內容靠近使用者。 | 靜態網站資源加速。 |
+| WAF | Web Application Firewall | Web 應用防火牆；依 HTTP 規則或訊號防護。 | 不是所有 DDoS 或應用漏洞的替代方案。 |
+| TLS | Transport Layer Security | 傳輸層安全；提供加密與對端驗證等能力。 | HTTPS 使用 TLS。 |
+| DNS | Domain Name System | 網域名稱系統；將名稱解析為 IP 等紀錄。 | app.example.com 對應服務入口。 |
+| Ingress | Ingress | 入站流量；在 Kubernetes 也指 HTTP 路由資源。 | 依本文語境辨別一般入口或 K8s Ingress。 |
+| WebSocket | WebSocket | 持續雙向通訊協定，通常由 HTTP 握手升級。 | 即時互動或推送。 |
+| HTTP | Hypertext Transfer Protocol | 應用層請求與回應協定。 | 502、503、504 需追查產生層級。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 快取、邊緣防禦、TLS 與來源隔離。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

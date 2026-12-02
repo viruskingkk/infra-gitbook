@@ -1,5 +1,16 @@
 # 高併發、容量規劃與雲端成本
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| RPS | Requests per Second | 每秒請求數。 | 容量規劃需搭配延遲與錯誤率。 |
+| TPS | Transactions per Second | 每秒交易數；需定義交易範圍。 | 不能直接由同時在線人數換算。 |
+| GCP | Google Cloud Platform | Google 的雲端服務平台。 | Compute Engine、GKE、Cloud Interconnect。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 ## 過去的量化經歷
 
 曾在 GCP 直播平台參與支援 60,000+ 同時在線及 100+ 台 Auto Scaling 主機的建置與維運。另有雲端月帳單由 5xxx U 降至 3xxx U 的案例。兩者不可直接視為同一專案，也不能將直播人數換算成電商 TPS。

@@ -1,5 +1,21 @@
 # 機房、RAID、SAN/NAS、VM 與容量維護
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| RAID | Redundant Array of Independent Disks | 磁碟陣列；組合磁碟以取得效能或容錯，依等級而異。 | RAID 1 鏡像；RAID 0 無容錯，均非備份。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+| SAN | Storage Area Network | 儲存區域網路；通常提供區塊儲存。 | iSCSI 或 Fibre Channel LUN。 |
+| NAS | Network Attached Storage | 網路附加儲存；透過網路提供檔案共享。 | NFS、SMB。 |
+| IOPS | Input/Output Operations per Second | 每秒 I/O 操作數；衡量儲存工作量。 | 需搭配區塊大小及延遲。 |
+| IDC | Internet Data Center | 資料中心／機房；集中放置伺服器及網路設備的場所。 | 台灣地端機房。 |
+| Snapshot | Snapshot | 快照；保存某時間點的資料或資源狀態。 | 與來源同故障域的快照不一定是獨立備份。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 實體基礎設施需要硬體相容性、故障域、維護窗口及獨立備援。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。
