@@ -1,5 +1,39 @@
 # AWS：EC2、VPC、EKS、S3 與 IAM
 
+## 閱讀前：專業名詞與縮寫解說
+
+英文原名、中文解釋及使用情境如下；指令與參數保留原文。
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| VPC | Virtual Private Cloud | 虛擬私有雲網路；隔離雲端資源的邏輯網路。 | AWS VPC 是 regional，GCP VPC 是 global。 |
+| EKS | Elastic Kubernetes Service | AWS 託管 Kubernetes。 | 控制平面由 AWS 管理。 |
+| EC2 | Elastic Compute Cloud | AWS 虛擬機服務。 | 建立 Linux 或 Windows VM。 |
+| AWS | Amazon Web Services | Amazon 的公有雲平台。 | EC2、EKS、S3。 |
+| S3 | Simple Storage Service | AWS 物件儲存。 | 備份、靜態檔案。 |
+| IAM | Identity and Access Management | 身分與存取管理；控制誰能對哪些資源做哪些操作。 | 限制 CI 帳號權限。 |
+| DX | Direct Connect | AWS 的專線接入服務簡稱。 | IDC 經 VIF 接到 AWS 私網。 |
+| VIF | Virtual Interface | 虛擬介面；AWS Direct Connect 或其他平台的邏輯連線元件。 | Private VIF 與 Transit VIF 用途不同。 |
+| AZ | Availability Zone | 可用區；區域內的故障域，隔離方式依平台。 | 兩台 VM 分散至不同 AZ。 |
+| Subnet | Subnet | 子網路；從大網段劃出的位址範圍。 | 例如 10.10.10.0/24。 |
+| SG | Security Group | 安全群組；雲端資源的流量規則，常為有狀態。 | 只允許 LB 到 App 的 8080。 |
+| BGP | Border Gateway Protocol | 邊界閘道協定；交換網路可達前綴與路由屬性。 | 企業路由器向雲端廣告 10.90.20.0/24。 |
+| Region | Region | 雲端地理區域；服務可用性與費用依區域。 | 選接近客戶且符合資料要求的區域。 |
+| VPN | Virtual Private Network | 虛擬私人網路；透過邏輯通道連接網路或用戶。 | Site-to-Site IPsec VPN 連接 IDC。 |
+| Prefix | Network prefix | 網路前綴；表示一段可路由的 IP 範圍。 | 10.10.0.0/16。 |
+| EBS | Elastic Block Store | AWS 區塊儲存。 | EC2 磁碟。 |
+| NAT | Network Address Translation | 網路位址轉換；改寫封包 IP 等資訊。 | 私有 VM 經 NAT 連外。 |
+| NACL | Network Access Control List | 網路存取控制清單；AWS NACL 為無狀態 subnet 規則。 | 須同時核對請求及回程。 |
+| CE | Customer Edge | 企業端邊界路由設備。 | IDC 的專線交接路由器。 |
+| TGW | Transit Gateway | AWS 的網路轉送中樞。 | 集中連接多個 VPC 及地端。 |
+| LB | Load Balancer | 負載平衡器；將流量分配至後端。 | LB 本身也需要高可用。 |
+| ALB | Application Load Balancer | 應用層負載平衡器，AWS 產品以 HTTP/HTTPS 為主。 | 依 host/path 分流。 |
+| TLS | Transport Layer Security | 傳輸層安全；提供加密與對端驗證等能力。 | HTTPS 使用 TLS。 |
+| RDS | Relational Database Service | AWS 託管關聯式資料庫。 | PostgreSQL、MySQL 等。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** AWS 資源以帳戶、region 與 AZ 組織。EC2/EBS 提供運算及區塊儲存，S3 為物件儲存，EKS 提供託管 Kubernetes 控制平面。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

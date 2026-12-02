@@ -1,5 +1,75 @@
 # 混合雲內網架構：地端 IDC、專線與六大公有雲
 
+## 閱讀前：專業名詞與縮寫解說
+
+英文原名、中文解釋及使用情境如下；指令與參數保留原文。
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| IDC | Internet Data Center | 資料中心／機房；集中放置伺服器及網路設備的場所。 | 台灣地端機房。 |
+| VPN | Virtual Private Network | 虛擬私人網路；透過邏輯通道連接網路或用戶。 | Site-to-Site IPsec VPN 連接 IDC。 |
+| DNS | Domain Name System | 網域名稱系統；將名稱解析為 IP 等紀錄。 | app.example.com 對應服務入口。 |
+| BGP | Border Gateway Protocol | 邊界閘道協定；交換網路可達前綴與路由屬性。 | 企業路由器向雲端廣告 10.90.20.0/24。 |
+| VLAN | Virtual Local Area Network | 虛擬區域網路；二層邏輯分隔。 | 同一交換器劃分管理與應用網。 |
+| CE | Customer Edge | 企業端邊界路由設備。 | IDC 的專線交接路由器。 |
+| ASN | Autonomous System Number | 自治系統編號；BGP 用來辨識路由管理域。 | Lab 用 65010，正式依配發及政策。 |
+| Prefix | Network prefix | 網路前綴；表示一段可路由的 IP 範圍。 | 10.10.0.0/16。 |
+| TCP | Transmission Control Protocol | 具連線、可靠與有序位元組傳輸的協定。 | HTTPS、DB 連線。 |
+| Direct Connect | Direct Connect | AWS、騰訊雲及華為雲等使用的專線產品名稱，各自架構不同。 | 依平台選擇接入元件。 |
+| L2 | Layer 2 / Data Link Layer | 資料鏈結層；在本地鏈路以 MAC 等資訊傳輸。 | Ethernet、VLAN、交換器。 |
+| Resolver | DNS resolver | 解析器；替用戶端處理 DNS 查詢。 | 轉送指定網域至企業 DNS。 |
+| AWS | Amazon Web Services | Amazon 的公有雲平台。 | EC2、EKS、S3。 |
+| VPC | Virtual Private Cloud | 虛擬私有雲網路；隔離雲端資源的邏輯網路。 | AWS VPC 是 regional，GCP VPC 是 global。 |
+| WAN | Wide Area Network | 廣域網路；連接不同地理位置的網路。 | 跨機房或跨雲專線。 |
+| MTU | Maximum Transmission Unit | 最大傳輸單元；鏈路可承載的最大封包大小（依層級）。 | VPN 封裝可能使有效 IP MTU 降低。 |
+| GCP | Google Cloud Platform | Google 的雲端服務平台。 | Compute Engine、GKE、Cloud Interconnect。 |
+| FRR | FRRouting | 開源路由軟體套件。 | 隔離 Lab 模擬 BGP。 |
+| SLA | Service Level Agreement | 服務水準協議；與客戶約定的承諾及條件。 | 違約可能有補償，依合約。 |
+| VNet | Virtual Network | Azure 的虛擬網路。 | Azure hub/spoke 架構的網路容器。 |
+| L3 | Layer 3 / Network Layer | 網路層；以 IP 與路由跨網段傳輸。 | Router、IP route。 |
+| SNAT | Source Network Address Translation | 來源位址轉換；改寫封包的來源 IP。 | Pod 出口可能以 node IP 顯示。 |
+| Local Preference | Local Preference | BGP 屬性；通常影響本 AS 對相同前綴的出口選擇。 | 高值偏好主線；不控制遠端回程。 |
+| PE | Provider Edge | 電信商／服務商邊界設備。 | 與企業 CE 或接入網互連。 |
+| DX | Direct Connect | AWS 的專線接入服務簡稱。 | IDC 經 VIF 接到 AWS 私網。 |
+| ExpressRoute | Azure ExpressRoute | Azure 私有專線連接服務。 | 透過 private peering 接入 VNet。 |
+| TLS | Transport Layer Security | 傳輸層安全；提供加密與對端驗證等能力。 | HTTPS 使用 TLS。 |
+| Circuit | Circuit | 電路；電信商或雲端交付的專線資源。 | 核對 ID、速率、實體路徑。 |
+| Subnet | Subnet | 子網路；從大網段劃出的位址範圍。 | 例如 10.10.10.0/24。 |
+| IPAM | IP Address Management | IP 位址管理；規劃、分配並防止網段重疊。 | IDC 與六雲分配不同 CIDR。 |
+| LAN | Local Area Network | 區域網路；有限範圍內的連接。 | 機房內網。 |
+| UDP | User Datagram Protocol | 無連線的資料報協定，不保證傳遞或順序。 | 常見 DNS 查詢。 |
+| ACL | Access Control List | 存取控制清單；定義哪些來源或身份可執行特定操作。 | 防火牆規則或 Redis ACL。 |
+| IPsec | Internet Protocol Security | IP 層安全協定組；可提供驗證、完整性及加密。 | 公網上的加密 VPN。 |
+| SFP | Small Form-factor Pluggable | 小型可插拔收發模組。 | 光纖或銅線介面需核對相容性。 |
+| LOA/CFA | Letter of Authorization / Connecting Facility Assignment | 授權與接線設施分配文件，依供應商流程使用。 | 指定機房跨接資訊。 |
+| RTT | Round-Trip Time | 往返時間；封包往返目的端的延遲。 | 評估跨雲 DB 同步。 |
+| VIF | Virtual Interface | 虛擬介面；AWS Direct Connect 或其他平台的邏輯連線元件。 | Private VIF 與 Transit VIF 用途不同。 |
+| Cloud Router | Cloud Router | GCP 管理 BGP 動態路由的服務。 | 搭配 Interconnect VLAN attachment。 |
+| CCN | Cloud Connect Network | 騰訊雲雲聯網。 | 管理多 VPC 與支援的地端連接。 |
+| Enterprise Router | Enterprise Router | 華為雲企業路由器。 | 在支援拓撲集中 VPC 與專線路由。 |
+| IAM | Identity and Access Management | 身分與存取管理；控制誰能對哪些資源做哪些操作。 | 限制 CI 帳號權限。 |
+| Express Connect | Express Connect | 阿里雲專線服務。 | VBR、CEN。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Multi-cloud | Multi-cloud | 多雲；使用多個雲端供應商。 | 不一定每個應用都跨雲部署。 |
+| CIDR | Classless Inter-Domain Routing | 無類別網域間路由；使用前綴長度表示 IP 網段。 | /24 包含 256 個 IPv4 位址，實際可用數另計。 |
+| Private DNS | Private DNS | 私有 DNS；只在授權內網解析內部名稱。 | 雲端解析 IDC DB 名稱。 |
+| CNAME | Canonical Name | DNS 別名紀錄；指向另一個名稱。 | www 指向 LB 的 DNS 名稱。 |
+| TTL | Time to Live | 存活時間；DNS 是快取期限，Redis 是 key 到期時間，IP 封包則是跳數限制。 | 調低 DNS TTL 不保證所有客戶立即更新。 |
+| SG | Security Group | 安全群組；雲端資源的流量規則，常為有狀態。 | 只允許 LB 到 App 的 8080。 |
+| S2S | Site-to-Site | 站點對站點；連接兩個網路而非單一使用者。 | S2S VPN 連接企業與雲端。 |
+| MACsec | Media Access Control Security | IEEE 802.1AE 二層鏈路安全機制。 | 在支援的專線鏈路加密，非端到端保證。 |
+| AS_PATH | Autonomous System Path | BGP 路由經過的 AS 序列。 | 避免 AS 迴圈及影響選路。 |
+| MED | Multi-Exit Discriminator | BGP 屬性；向鄰居建議入口偏好，實際採用依政策。 | 多電路時不能假設對端一定採用。 |
+| ECMP | Equal-Cost Multi-Path | 等成本多路徑；在符合條件的多條路由間分流。 | 雙線並行需留意防火牆狀態。 |
+| RIB | Routing Information Base | 路由資訊庫；儲存路由資訊及選路結果，依設備實作。 | BGP 學到的 route 不一定進入轉送表。 |
+| POP | Point of Presence | 服務接入據點。 | 電信商或雲端的專線接入機房。 |
+| ODF | Optical Distribution Frame | 光纖配線架；整理及交接光纖。 | 機房 cross-connect 端點。 |
+| Cross-connect | Cross-connect | 機房內實體跨接線路。 | 連接企業機櫃與電信商交接點。 |
+| MPLS | Multiprotocol Label Switching | 多協定標籤交換；服務商可用其承載 VPN 等服務。 | 企業 MPLS L3VPN。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > 學習目標：能從電信商專線申請、機房設備與 BGP，到雲端私網、DNS、資安與雙線備援，完成一份可交付、可驗收的企業混合雲設計。
 
 本文使用虛構 IP、ASN、設備與服務，所有變更須經核准。專線、閘道、VPN、流量及交叉連接可能收費。專線不是免費服務，也不必然加密。

@@ -1,5 +1,65 @@
 # 六大公有雲選型與共用架構
 
+## 閱讀前：專業名詞與縮寫解說
+
+英文原名、中文解釋及使用情境如下；指令與參數保留原文。
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Subnet | Subnet | 子網路；從大網段劃出的位址範圍。 | 例如 10.10.10.0/24。 |
+| NAT | Network Address Translation | 網路位址轉換；改寫封包 IP 等資訊。 | 私有 VM 經 NAT 連外。 |
+| VPC | Virtual Private Cloud | 虛擬私有雲網路；隔離雲端資源的邏輯網路。 | AWS VPC 是 regional，GCP VPC 是 global。 |
+| LB | Load Balancer | 負載平衡器；將流量分配至後端。 | LB 本身也需要高可用。 |
+| AZ | Availability Zone | 可用區；區域內的故障域，隔離方式依平台。 | 兩台 VM 分散至不同 AZ。 |
+| AWS | Amazon Web Services | Amazon 的公有雲平台。 | EC2、EKS、S3。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+| DNS | Domain Name System | 網域名稱系統；將名稱解析為 IP 等紀錄。 | app.example.com 對應服務入口。 |
+| VPN | Virtual Private Network | 虛擬私人網路；透過邏輯通道連接網路或用戶。 | Site-to-Site IPsec VPN 連接 IDC。 |
+| GCP | Google Cloud Platform | Google 的雲端服務平台。 | Compute Engine、GKE、Cloud Interconnect。 |
+| Region | Region | 雲端地理區域；服務可用性與費用依區域。 | 選接近客戶且符合資料要求的區域。 |
+| CIDR | Classless Inter-Domain Routing | 無類別網域間路由；使用前綴長度表示 IP 網段。 | /24 包含 256 個 IPv4 位址，實際可用數另計。 |
+| IAM | Identity and Access Management | 身分與存取管理；控制誰能對哪些資源做哪些操作。 | 限制 CI 帳號權限。 |
+| TCP | Transmission Control Protocol | 具連線、可靠與有序位元組傳輸的協定。 | HTTPS、DB 連線。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| VNet | Virtual Network | Azure 的虛擬網路。 | Azure hub/spoke 架構的網路容器。 |
+| RPS | Requests per Second | 每秒請求數。 | 容量規劃需搭配延遲與錯誤率。 |
+| RTO | Recovery Time Objective | 復原時間目標；服務允許中斷多久。 | 例如希望 15 分鐘內恢復，並非實測結果。 |
+| IPAM | IP Address Management | IP 位址管理；規劃、分配並防止網段重疊。 | IDC 與六雲分配不同 CIDR。 |
+| SG | Security Group | 安全群組；雲端資源的流量規則，常為有狀態。 | 只允許 LB 到 App 的 8080。 |
+| EIP | Elastic IP | 彈性公網 IP，具體綁定與費用依平台。 | 公網入口或 NAT 使用。 |
+| TLS | Transport Layer Security | 傳輸層安全；提供加密與對端驗證等能力。 | HTTPS 使用 TLS。 |
+| RDS | Relational Database Service | AWS 託管關聯式資料庫。 | PostgreSQL、MySQL 等。 |
+| RPO | Recovery Point Objective | 復原點目標；可接受回復點與故障時間的差距。 | 5 分鐘 RPO 代表可接受至多約 5 分鐘的資料遺失窗口。 |
+| NSG | Network Security Group | Azure 網路安全群組；依規則控制流量。 | NIC/subnet 的允許及拒絕規則。 |
+| ACL | Access Control List | 存取控制清單；定義哪些來源或身份可執行特定操作。 | 防火牆規則或 Redis ACL。 |
+| EKS | Elastic Kubernetes Service | AWS 託管 Kubernetes。 | 控制平面由 AWS 管理。 |
+| SaaS | Software as a Service | 軟體即服務；直接使用託管應用。 | 依服務管理帳號與資料。 |
+| BGP | Border Gateway Protocol | 邊界閘道協定；交換網路可達前綴與路由屬性。 | 企業路由器向雲端廣告 10.90.20.0/24。 |
+| FinOps | Cloud Financial Operations | 雲端財務營運方法；結合工程、財務與業務管理成本。 | 按 owner 分攤並比較單位成本。 |
+| Egress | Egress | 出站流量；資料離開網路、區域或服務。 | 跨雲複寫可能增加傳輸費。 |
+| HTTP | Hypertext Transfer Protocol | 應用層請求與回應協定。 | 502、503、504 需追查產生層級。 |
+| EC2 | Elastic Compute Cloud | AWS 虛擬機服務。 | 建立 Linux 或 Windows VM。 |
+| CLB | Cloud Load Balancer / Classic Load Balancer | 騰訊雲 CLB 為 Cloud Load Balancer；其他平台也有 Classic Load Balancer。 | 辨別產品。 |
+| CCE | Cloud Container Engine | 華為雲容器引擎。 | 託管 Kubernetes。 |
+| Direct Connect | Direct Connect | AWS、騰訊雲及華為雲等使用的專線產品名稱，各自架構不同。 | 依平台選擇接入元件。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+| Runbook | Runbook | 操作手冊；記載症狀、步驟、驗收與回復方法。 | 值班人員依手冊處理告警。 |
+| RAM | Random Access Memory | 隨機存取記憶體；執行中的程式與資料暫存。 | 不足時可能觸發 OOM。 |
+| Snapshot | Snapshot | 快照；保存某時間點的資料或資源狀態。 | 與來源同故障域的快照不一定是獨立備份。 |
+| PoC | Proof of Concept | 概念驗證；用小規模測試確認技術可行性。 | 在採購專線前先驗證需求。 |
+| Multi-cloud | Multi-cloud | 多雲；使用多個雲端供應商。 | 不一定每個應用都跨雲部署。 |
+| IaaS | Infrastructure as a Service | 基礎架構即服務；提供 VM、儲存等基礎資源。 | 仍需管理 OS 與應用。 |
+| PaaS | Platform as a Service | 平台即服務；供應商管理部分平台層。 | 託管資料庫仍需管理資料與權限。 |
+| VLAN | Virtual Local Area Network | 虛擬區域網路；二層邏輯分隔。 | 同一交換器劃分管理與應用網。 |
+| SNAT | Source Network Address Translation | 來源位址轉換；改寫封包的來源 IP。 | Pod 出口可能以 node IP 顯示。 |
+| MTU | Maximum Transmission Unit | 最大傳輸單元；鏈路可承載的最大封包大小（依層級）。 | VPN 封裝可能使有效 IP MTU 降低。 |
+| CAM | Cloud Access Management | 騰訊雲存取管理。 | 角色、策略與臨時憑證。 |
+| Ingress | Ingress | 入站流量；在 Kubernetes 也指 HTTP 路由資源。 | 依本文語境辨別一般入口或 K8s Ingress。 |
+| ELB | Elastic Load Balancing | AWS 負載平衡服務家族。 | 包含 ALB、NLB 等。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > 從零理解雲端，能獨立選型、規劃網路、讀懂架構、盤點資源、估算成本，並設計可維護的多雲環境。
 
 本篇由入門概念一路走到架構決策、實作及故障排查。適合剛接觸 Infra、DevOps、OPS、SRE 的新人，也可供工程師設計與審查架構時參考。文中企業案例、價格、容量與 IP 均為教學假設，並非任何真實公司的內部設計。

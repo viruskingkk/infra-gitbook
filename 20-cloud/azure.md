@@ -1,5 +1,39 @@
 # Azure：VM、VNet、AKS、Blob 與 Entra ID
 
+## 閱讀前：專業名詞與縮寫解說
+
+英文原名、中文解釋及使用情境如下；指令與參數保留原文。
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| VNet | Virtual Network | Azure 的虛擬網路。 | Azure hub/spoke 架構的網路容器。 |
+| AKS | Azure Kubernetes Service | Azure 託管 Kubernetes。 | 與 VNet 及身分服務整合。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+| Peering | Peering | 網路對等互連，具體規則依產品。 | 不一定可任意 transit。 |
+| ExpressRoute | Azure ExpressRoute | Azure 私有專線連接服務。 | 透過 private peering 接入 VNet。 |
+| DNS | Domain Name System | 網域名稱系統；將名稱解析為 IP 等紀錄。 | app.example.com 對應服務入口。 |
+| NSG | Network Security Group | Azure 網路安全群組；依規則控制流量。 | NIC/subnet 的允許及拒絕規則。 |
+| Circuit | Circuit | 電路；電信商或雲端交付的專線資源。 | 核對 ID、速率、實體路徑。 |
+| Private DNS | Private DNS | 私有 DNS；只在授權內網解析內部名稱。 | 雲端解析 IDC DB 名稱。 |
+| Resolver | DNS resolver | 解析器；替用戶端處理 DNS 查詢。 | 轉送指定網域至企業 DNS。 |
+| UDR | User-Defined Route | Azure 使用者定義路由。 | 指定流量經 NVA。 |
+| BGP | Border Gateway Protocol | 邊界閘道協定；交換網路可達前綴與路由屬性。 | 企業路由器向雲端廣告 10.90.20.0/24。 |
+| Prefix | Network prefix | 網路前綴；表示一段可路由的 IP 範圍。 | 10.10.0.0/16。 |
+| TLS | Transport Layer Security | 傳輸層安全；提供加密與對端驗證等能力。 | HTTPS 使用 TLS。 |
+| Private Endpoint | Private Endpoint | 透過私網機制存取服務的端點。 | 通常需搭配私有 DNS。 |
+| Private peering | Private peering | 專線私有網路對等連線。 | Azure ExpressRoute。 |
+| Multi-cloud | Multi-cloud | 多雲；使用多個雲端供應商。 | 不一定每個應用都跨雲部署。 |
+| Region | Region | 雲端地理區域；服務可用性與費用依區域。 | 選接近客戶且符合資料要求的區域。 |
+| Subnet | Subnet | 子網路；從大網段劃出的位址範圍。 | 例如 10.10.10.0/24。 |
+| IPAM | IP Address Management | IP 位址管理；規劃、分配並防止網段重疊。 | IDC 與六雲分配不同 CIDR。 |
+| WAN | Wide Area Network | 廣域網路；連接不同地理位置的網路。 | 跨機房或跨雲專線。 |
+| VLAN | Virtual Local Area Network | 虛擬區域網路；二層邏輯分隔。 | 同一交換器劃分管理與應用網。 |
+| L4 | Layer 4 / Transport Layer | 傳輸層；TCP/UDP 提供端點間傳輸。 | NLB 依連線資訊轉送。 |
+| L7 | Layer 7 / Application Layer | 應用層；理解應用協定與內容。 | ALB 依 HTTP host/path 路由。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** Azure 資源依 tenant、subscription、resource group 與 region 管理；Entra ID 提供身分服務，Azure RBAC 控制資源權限。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

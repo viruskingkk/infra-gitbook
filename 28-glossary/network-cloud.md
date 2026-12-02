@@ -99,5 +99,44 @@
 | TTFB | Time to First Byte | 至收到第一個回應位元組的時間；量測方式可能含多個連線階段。 | curl time_starttransfer 是累計時間。 |
 | RPS | Requests per Second | 每秒請求數。 | 容量規劃需搭配延遲與錯誤率。 |
 | TPS | Transactions per Second | 每秒交易數；需定義交易範圍。 | 不能直接由同時在線人數換算。 |
+| AWS | Amazon Web Services | Amazon 的公有雲平台。 | EC2、EKS、S3。 |
+| GCP | Google Cloud Platform | Google 的雲端服務平台。 | Compute Engine、GKE、Cloud Interconnect。 |
+| EC2 | Elastic Compute Cloud | AWS 虛擬機服務。 | 建立 Linux 或 Windows VM。 |
+| EKS | Elastic Kubernetes Service | AWS 託管 Kubernetes。 | 控制平面由 AWS 管理。 |
+| S3 | Simple Storage Service | AWS 物件儲存。 | 備份、靜態檔案。 |
+| EBS | Elastic Block Store | AWS 區塊儲存。 | EC2 磁碟。 |
+| RDS | Relational Database Service | AWS 託管關聯式資料庫。 | PostgreSQL、MySQL 等。 |
+| GCE | Google Compute Engine | Google Cloud 虛擬機。 | Instance group。 |
+| GKE | Google Kubernetes Engine | Google Cloud 託管 Kubernetes。 | Standard 或 Autopilot。 |
+| GCS | Google Cloud Storage | Google Cloud 物件儲存常用稱法。 | 儲存備份。 |
+| AKS | Azure Kubernetes Service | Azure 託管 Kubernetes。 | 與 VNet 及身分服務整合。 |
+| ECS | Elastic Compute Service / Elastic Cloud Server | 阿里雲與華為雲的 VM；AWS ECS 則為 Elastic Container Service。 | 依供應商辨別。 |
+| ACK | Alibaba Cloud Container Service for Kubernetes | 阿里雲 Kubernetes 服務。 | 不同於 MQ 的確認訊息 ACK。 |
+| OSS | Object Storage Service | 阿里雲物件儲存。 | 備份、靜態內容。 |
+| SLB | Server Load Balancer | 阿里雲負載平衡服務。 | 依產品選 ALB、NLB 或 CLB。 |
+| CVM | Cloud Virtual Machine | 騰訊雲虛擬機。 | 運算節點。 |
+| TKE | Tencent Kubernetes Engine | 騰訊雲 Kubernetes 平台。 | 容器編排。 |
+| COS | Cloud Object Storage | 騰訊雲物件儲存。 | 資料與備份。 |
+| CLB | Cloud Load Balancer / Classic Load Balancer | 騰訊雲 CLB 為 Cloud Load Balancer；其他平台也有 Classic Load Balancer。 | 辨別產品。 |
+| CBS | Cloud Block Storage | 騰訊雲區塊儲存。 | CVM 磁碟。 |
+| CCE | Cloud Container Engine | 華為雲容器引擎。 | 託管 Kubernetes。 |
+| EVS | Elastic Volume Service | 華為雲區塊儲存。 | ECS 磁碟。 |
+| OBS | Object Storage Service | 華為雲物件儲存。 | 備份。 |
+| ACR | Azure Container Registry / Alibaba Cloud Container Registry | Azure 與阿里雲的映像倉庫常用縮寫。 | 依平台辨別。 |
+| TCR | Tencent Container Registry | 騰訊雲映像倉庫。 | 容器映像分發。 |
+| SWR | SoftWare Repository for Container | 華為雲映像倉庫。 | CCE 拉取映像。 |
+| Cloud Interconnect | Cloud Interconnect | Google Cloud 專線服務。 | Dedicated 或 Partner。 |
+| Express Connect | Express Connect | 阿里雲專線服務。 | VBR、CEN。 |
+| Direct Connect | Direct Connect | AWS、騰訊雲及華為雲等使用的專線產品名稱，各自架構不同。 | 依平台選擇接入元件。 |
+| Private Endpoint | Private Endpoint | 透過私網機制存取服務的端點。 | 通常需搭配私有 DNS。 |
+| FRR | FRRouting | 開源路由軟體套件。 | 隔離 Lab 模擬 BGP。 |
+| Prefix filter | Prefix filter | 路由前綴過濾。 | 只收送核准網段。 |
+| Route leak | Route leak | 路由意外傳播至不應接收的網路。 | 可能造成流量誤送。 |
+| BGP peer | Border Gateway Protocol peer | BGP 鄰居，交換路由的對端。 | CE 與雲端 edge。 |
+| Peering | Peering | 網路對等互連，具體規則依產品。 | 不一定可任意 transit。 |
+| Private peering | Private peering | 專線私有網路對等連線。 | Azure ExpressRoute。 |
+| Circuit | Circuit | 電路；電信商或雲端交付的專線資源。 | 核對 ID、速率、實體路徑。 |
+| Last mile | Last mile | 最後一哩；服務商至客戶據點的接入段。 | 共用路徑可能同時故障。 |
+| RFC1918 | Request for Comments 1918 | 定義常用 IPv4 私有網段的 RFC。 | 10/8、172.16/12、192.168/16。 |
 
 [回到技術名詞索引](README.md)
