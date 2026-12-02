@@ -1,6 +1,7 @@
 # Table of contents
 
 * [首頁](README.md)
+* [IT 技術專業名詞索引](28-glossary/README.md)
 
 ## 01｜基礎架構
 
@@ -225,3 +226,13 @@
 * [PostgreSQL 雙節點 Streaming Replication 實作](27-ha-labs/postgresql-replication.md)
 * [Redis 雙節點 Replication 實作](27-ha-labs/redis-replication.md)
 * [PostgreSQL 備份還原與資料比對實作](27-ha-labs/postgresql-restore.md)
+
+## 28｜IT 技術名詞解說
+
+* [基礎架構、作業系統與可靠性 名詞解說](28-glossary/fundamentals.md)
+* [網路、六大公有雲與混合雲專線 名詞解說](28-glossary/network-cloud.md)
+* [容器、Kubernetes 與平台工程 名詞解說](28-glossary/containers.md)
+* [資料庫、NoSQL 與儲存引擎 名詞解說](28-glossary/data.md)
+* [訊息佇列、串流與分散式傳遞 名詞解說](28-glossary/messaging.md)
+* [監控、日誌、告警與可觀測性 名詞解說](28-glossary/observability.md)
+* [Git、交付、自動化、資安與企業 IT 名詞解說](28-glossary/delivery-security.md)

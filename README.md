@@ -16,7 +16,7 @@ flowchart LR
 
 ```
 
-目前收錄 **143 篇技術文章與 Lab**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
+目前收錄 **150 篇技術文章、Lab 與名詞索引**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
 
 | 我想學習 | 從這裡開始 |
 | --- | --- |
@@ -37,6 +37,10 @@ flowchart LR
 | 新人實戰與故障演練 | [30 天學習清單](26-practice/learning-checklist.md)、[DR 演練](26-practice/disaster-recovery-drill.md) |
 | HA 與備份實作 | [PostgreSQL 主從](27-ha-labs/postgresql-replication.md)、[Redis 主從](27-ha-labs/redis-replication.md)、[備份還原](27-ha-labs/postgresql-restore.md) |
 | 實際工程成果 | [個人工程實績與作品集](06-portfolio/engineering-cases.md) |
+
+## 專業名詞快速查詢
+
+[IT 技術專業名詞索引](28-glossary/README.md) 收錄 378 個詞條，提供英文名稱、中文白話解釋及實際情境。各篇另有相關名詞註解，保留英文原文以便閱讀官方文件。
 
 ## 如何閱讀每一篇
 
