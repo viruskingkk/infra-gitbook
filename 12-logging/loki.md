@@ -1,5 +1,19 @@
 # Grafana Loki：LogQL、Label 與物件儲存
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Label | Label | 標籤；用於識別、篩選或分組，語意依系統。 | service/env 適合作監控標籤。 |
+| LogQL | Loki Query Language | Grafana Loki 日誌查詢語言。 | 依 label 選 stream 再過濾內容。 |
+| Trace ID | Trace identifier | 追蹤識別碼；關聯同一請求的 spans 或日誌。 | 不適合直接當高基數 Loki label。 |
+| Cardinality | Cardinality | 基數；不同 label 組合或值的數量。 | 使用 user ID 當 label 可能造成資源爆量。 |
+| Retention | Retention | 保留政策；資料保存多久或多少。 | 日誌 30 天是示意，不是通用標準。 |
+| Ingestion | Ingestion | 資料攝取；收集及寫入後端的流程。 | 監控寫入速率與失敗。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 以標籤定位日誌與 Grafana 查詢。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

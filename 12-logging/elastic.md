@@ -1,5 +1,17 @@
 # ELK / Elastic Stack：Elasticsearch、Logstash、Kibana
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| ELK | Elasticsearch, Logstash, Kibana | 常見集中式日誌與搜尋分析組合。 | 收集、解析、索引及查詢。 |
+| Shard | Shard | 搜尋索引或資料分片，依產品定義。 | Elasticsearch primary shard 與 replica shard 不同。 |
+| ILM | Index Lifecycle Management | Elastic 索引生命週期管理。 | 管理 rollover、分層及保留。 |
+| GC | Garbage Collection | 垃圾回收；釋放不再使用的受管理記憶體。 | GC pause 可能造成延遲。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 全文搜尋、管道及視覺化。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

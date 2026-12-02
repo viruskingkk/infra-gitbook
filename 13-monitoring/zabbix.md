@@ -1,5 +1,16 @@
 # Zabbix：Agent、Server、Proxy、Trigger
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Retention | Retention | 保留政策；資料保存多久或多少。 | 日誌 30 天是示意，不是通用標準。 |
+| SNMP | Simple Network Management Protocol | 簡易網路管理協定；查詢設備狀態等。 | 交換器介面與流量監控，優先受控 SNMPv3。 |
+| IPMI | Intelligent Platform Management Interface | 智慧平台管理介面；常用於硬體帶外監控與管理。 | 管理網路需隔離。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 主機、網路及設備監控。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

@@ -1,5 +1,15 @@
 # OpenSearch 與 Dashboards
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| JVM | Java Virtual Machine | Java 虛擬機；執行 Java 程式。 | Elasticsearch/OpenSearch 需觀察 heap 與 GC。 |
+| Quorum | Quorum | 法定人數；分散式系統做決策所需的足夠投票。 | 三投票成員通常需至少兩票，依協定。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 搜尋分析、日誌索引與安全。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

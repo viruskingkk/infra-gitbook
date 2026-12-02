@@ -1,5 +1,25 @@
 # Prometheus：Metrics、PromQL 與 Alert Rules
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Metrics | Metrics | 指標；可量化的時間序列或數值。 | CPU、RPS、錯誤率。 |
+| PromQL | Prometheus Query Language | Prometheus 指標查詢語言。 | rate(counter[5m])。 |
+| Alert | Alert | 告警；符合指定條件的事件。 | 附 severity、owner、runbook。 |
+| Scrape | Scrape | Prometheus 定期向端點拉取指標。 | target UP 代表抓取成功，不代表業務健康。 |
+| Exporter | Exporter | 將系統指標轉為監控可讀格式的元件。 | node exporter。 |
+| TSDB | Time Series Database | 時序資料庫；保存帶時間戳的指標。 | Prometheus 本機儲存。 |
+| Counter | Counter | 單調增加的指標，程序重啟等情形可重設。 | HTTP request count。 |
+| Gauge | Gauge | 可升可降的指標。 | 記憶體使用量、queue depth。 |
+| Histogram | Histogram | 以分桶等方式記錄觀測值分布。 | 估算 request latency 分位數。 |
+| Cardinality | Cardinality | 基數；不同 label 組合或值的數量。 | 使用 user ID 當 label 可能造成資源爆量。 |
+| Label | Label | 標籤；用於識別、篩選或分組，語意依系統。 | service/env 適合作監控標籤。 |
+| Retention | Retention | 保留政策；資料保存多久或多少。 | 日誌 30 天是示意，不是通用標準。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 拉取式時序資料、告警規則。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

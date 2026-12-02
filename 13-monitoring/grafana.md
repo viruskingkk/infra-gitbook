@@ -1,5 +1,16 @@
 # Grafana：Dashboard、Datasource 與告警
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Dashboard | Dashboard | 儀表板；整合視覺化指標與查詢。 | 顯示服務健康與趨勢。 |
+| Datasource | Data source | 資料來源；提供 Grafana 等工具查詢的後端。 | Prometheus 或 Loki。 |
+| SRE | Site Reliability Engineering | 網站可靠性工程；以軟體工程方法提升服務可靠性。 | 用 SLO 衡量使用者體驗。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 跨資料來源可視化與 SRE Dashboard。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？
