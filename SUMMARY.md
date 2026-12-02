@@ -154,3 +154,67 @@
 * [GitHub Actions、GitLab CI、Drone、Jenkins、Terraform、Ansible 實作](19-labs/ci-iac.md)
 * [Kubernetes Deployment、Service、ConfigMap 完整 Lab](19-labs/kubernetes-web.md)
 * [基礎架構維運手冊與 Kernel 調優](19-labs/infra-operations-handbook.md)
+
+## 20｜六大公有雲與混合雲
+
+* [六大公有雲選型與共用架構](20-cloud/multi-cloud.md)
+* [AWS：EC2、VPC、EKS、S3 與 IAM](20-cloud/aws.md)
+* [GCP：Compute Engine、GKE、Cloud Storage 與 IAM](20-cloud/gcp.md)
+* [Azure：VM、VNet、AKS、Blob 與 Entra ID](20-cloud/azure.md)
+* [阿里雲：ECS、VPC、ACK、OSS 與 RAM](20-cloud/alibaba.md)
+* [騰訊雲：CVM、VPC、TKE、COS 與 CAM](20-cloud/tencent.md)
+* [華為雲：ECS、CCE、EVS、OBS 與 IAM](20-cloud/huawei.md)
+* [FinOps：多雲成本、標籤、容量與預算](20-cloud/finops.md)
+
+## 21｜Windows Server 與企業 IT
+
+* [Windows Server：角色、服務、事件及更新](21-windows/windows-basics.md)
+* [Active Directory、DNS、GPO 與企業身分](21-windows/ad-dns.md)
+* [IIS：網站、Application Pool、TLS 與排障](21-windows/iis.md)
+* [Windows 遠端管理：RDP、WinRM、WorkSpaces 與備份](21-windows/windows-remote.md)
+
+## 22｜Shell、PowerShell、Python 與自動化
+
+* [Bash：變數、條件、迴圈、錯誤與安全執行](22-scripting/bash.md)
+* [PowerShell：物件 Pipeline、錯誤控制與主機清冊](22-scripting/powershell.md)
+* [Python：API、JSON、Timeout 與維運工具](22-scripting/python.md)
+* [維運自動化設計：安全批次、冪等、重試與 Audit](22-scripting/automation-design.md)
+
+## 23｜網路設備與基礎架構進階治理
+
+* [TCP/IP、VLAN、Routing、DNS、NAT 與 Firewall](23-network-ops/network-fundamentals.md)
+* [Switch、Router、Firewall 與設備配置管理](23-network-ops/network-device-management.md)
+* [DNS、TLS、憑證鏈與 Web 速度排查](23-network-ops/dns-tls.md)
+* [機房、RAID、SAN/NAS、VM 與容量維護](23-network-ops/datacenter-storage.md)
+* [防火牆與網路安全規則：從需求到驗證](23-network-ops/network-security-lab.md)
+
+## 24｜資料庫與 NoSQL 進階 HA、備份、調校
+
+* [PostgreSQL HA：Streaming Replication、WAL、PITR 與故障切換](24-data-ha/postgresql-ha.md)
+* [MySQL HA：GTID、Binlog、Replica 與 PITR](24-data-ha/mysql-ha.md)
+* [TiDB、TiKV、PD、TiCDC：叢集與同步故障](24-data-ha/tidb-ha.md)
+* [ClickHouse HA：Keeper、Replication、Sharding 與 Merge](24-data-ha/clickhouse-ha.md)
+* [Apache Doris HA：FE、BE、Tablet、Compaction 與 Backup](24-data-ha/doris-ha.md)
+* [SQLite 進階：WAL、Lock、Checkpoint 與一致性備份](24-data-ha/sqlite-backup.md)
+* [Redis / Valkey HA：Replication、Sentinel、Cluster 與 Eviction](24-data-ha/redis-valkey-ha.md)
+* [MongoDB HA：Replica Set、Election、Oplog 與備份](24-data-ha/mongodb-ha.md)
+* [資料庫效能排查：EXPLAIN、Lock、Index、I/O 與連線池](24-data-ha/query-tuning.md)
+
+## 25｜MQ 進階 HA、訊息可靠性與效能
+
+* [Kafka Production：KRaft、ISR、Consumer Lag 與容量](25-mq-ha/kafka-ha.md)
+* [RabbitMQ Production：Quorum Queue、Confirm、Prefetch 與 DLQ](25-mq-ha/rabbitmq-ha.md)
+* [ActiveMQ Classic / Artemis HA、JMS、Store 與重送](25-mq-ha/activemq-ha.md)
+* [Pulsar Production：Broker、BookKeeper、Metadata 與 Backlog](25-mq-ha/pulsar-ha.md)
+* [RocketMQ Production：Broker 複寫、Proxy、Retry 與 DLQ](25-mq-ha/rocketmq-ha.md)
+* [NATS JetStream：Cluster、Replica、Consumer 與儲存](25-mq-ha/nats-ha.md)
+* [訊息可靠性：At-least-once、冪等、Outbox 與 DLQ](25-mq-ha/delivery-semantics.md)
+
+## 26｜進階案例、演練與新人實戰
+
+* [故障演練：網站 502 / 503 / 504](26-practice/incident-web.md)
+* [故障演練：Kubernetes Pending、CrashLoop 與 Service 無回應](26-practice/incident-k8s.md)
+* [故障演練：資料庫慢查詢與 MQ 積壓](26-practice/incident-db-mq.md)
+* [演練：版本發布、Smoke Test、回滾與資料相容性](26-practice/release-lab.md)
+* [DR 演練：以實際還原驗證 RTO / RPO](26-practice/disaster-recovery-drill.md)
+* [新人 30 天學習與驗收清單](26-practice/learning-checklist.md)
