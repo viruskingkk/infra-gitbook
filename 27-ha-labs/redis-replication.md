@@ -1,5 +1,22 @@
 # Redis：雙節點 Replication 與手動切換 Lab
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| Replica | Replica | 複本；從其他節點複寫資料。 | 可能有 lag，不能假設立即一致。 |
+| Primary | Primary | 主節點；依拓撲通常承擔主要寫入。 | 需防止雙 writer。 |
+| Sentinel | Redis Sentinel | Redis 非 Cluster 拓撲的監控、發現及故障切換機制。 | 與分片 Cluster 不同。 |
+| Cluster | Cluster | 叢集；多節點共同提供服務，具體語意依產品。 | Redis Cluster 可分片；K8s cluster 是容器管理平台。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Eviction | Eviction | 快取淘汰；達記憶體條件時移除部分 key。 | allkeys-lru 適合特定純快取情境。 |
+| AOF | Append Only File | 追加式檔案；Redis/Valkey 記錄寫入操作的持久化方式。 | fsync 策略影響資料耐久性。 |
+| Failover | Failover | 故障切換；服務從故障節點轉到備援。 | 主 DB 故障後提升合格 standby。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 這是 Redis 單一 primary/replica 的隔離練習，不含 Sentinel、Cluster、TLS 或自動 failover。兩個容器共用一台 Docker host，無跨機器 HA。無外部 port。
 
 ```mermaid

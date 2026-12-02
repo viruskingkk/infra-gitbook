@@ -4,9 +4,15 @@
 
 | 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
 | --- | --- | --- | --- |
-
+| DB | Database | 資料庫；持久管理與查詢資料的系統或資料集合。 | 訂單資料庫。 |
+| ACID | Atomicity, Consistency, Isolation, Durability | 交易的原子性、一致性、隔離性、耐久性。 | 付款更新要符合交易條件。 |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| Primary | Primary | 主節點；依拓撲通常承擔主要寫入。 | 需防止雙 writer。 |
+| Replica | Replica | 複本；從其他節點複寫資料。 | 可能有 lag，不能假設立即一致。 |
+| Idempotency | Idempotency | 冪等性；相同操作重複執行不造成額外不當效果。 | 同一付款事件不應重複扣款。 |
 
 更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
 
 
 ## 我的實務背景

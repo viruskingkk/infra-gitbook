@@ -1,5 +1,21 @@
 # Apache Doris HA：FE、BE、Tablet、Compaction 與 Backup
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| FE | Frontend | Apache Doris 中負責元資料、查詢規劃及協調的元件。 | 此處不是一般網站前端。 |
+| BE | Backend | Apache Doris 傳統部署中負責執行及儲存資料的元件。 | 存算分離架構需依版本區分。 |
+| Tablet | Tablet | 分散式資料庫的資料分片儲存單位，定義依產品。 | Doris tablet 健康與副本。 |
+| Compaction | Compaction | 整理及合併儲存資料的過程。 | Doris/LSM 類系統降低碎片等成本。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+| Quorum | Quorum | 法定人數；分散式系統做決策所需的足夠投票。 | 三投票成員通常需至少兩票，依協定。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 傳統存算一體模式中 FE 負責 metadata 與調度，BE 執行查詢及儲存 tablet；存算分離模式不同。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

@@ -1,5 +1,22 @@
 # PostgreSQL 16：雙節點 Streaming Replication 完整 Lab
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| Primary | Primary | 主節點；依拓撲通常承擔主要寫入。 | 需防止雙 writer。 |
+| Replica | Replica | 複本；從其他節點複寫資料。 | 可能有 lag，不能假設立即一致。 |
+| Standby | Standby | 備援節點；可準備接替主節點。 | 提升前需確認資料及 fencing。 |
+| Fencing | Fencing | 隔離故障或舊主節點，防止其繼續寫入。 | DB 選主時避免雙主寫入。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Failover | Failover | 故障切換；服務從故障節點轉到備援。 | 主 DB 故障後提升合格 standby。 |
+| WAL | Write-Ahead Log | 預寫式日誌；先記錄變更再更新資料頁等結構。 | PostgreSQL 恢復及 streaming replication；SQLite 也有自己的 WAL。 |
+| PITR | Point-in-Time Recovery | 時間點還原；利用備份及變更日誌回復至指定時間。 | 需要完整且相容的備份與日誌。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 **用途：** 學習 primary、standby、WAL 與手動 failover，不是正式 HA。兩個容器位於同一 Docker host，因此沒有實體故障域冗餘；沒有 automatic failover、PITR archive、TLS 或 production fencing。無對外發布 port。
 
 ```mermaid

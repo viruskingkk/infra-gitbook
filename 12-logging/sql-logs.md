@@ -4,9 +4,15 @@
 
 | 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
 | --- | --- | --- | --- |
-
+| SQL | Structured Query Language | 結構化查詢語言；操作關聯式資料等系統。 | SELECT、INSERT、UPDATE。 |
+| Compaction | Compaction | 整理及合併儲存資料的過程。 | Doris/LSM 類系統降低碎片等成本。 |
+| MPP | Massively Parallel Processing | 大規模平行處理；多節點分工執行查詢。 | Doris 分散式分析。 |
+| OLAP | Online Analytical Processing | 線上分析處理；偏大量資料掃描與聚合。 | 報表及日誌分析。 |
+| MergeTree | MergeTree | ClickHouse 儲存引擎家族；以資料 part 合併等機制支援分析。 | ORDER BY 決定排序鍵。 |
+| Schema | Database schema | 資料庫結構；表、欄位、索引等定義。 | 版本發布需驗證 schema 相容性。 |
 
 更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
 
 
 > **學習目標：** SQL 聚合、批次匯入與保留。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。

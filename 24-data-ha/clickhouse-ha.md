@@ -1,5 +1,21 @@
 # ClickHouse HA：Keeper、Replication、Sharding 與 Merge
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Keeper | ClickHouse Keeper | ClickHouse 的分散式協調服務。 | 協調複寫及中繼資訊，不是全部表資料。 |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| Sharding | Sharding | 資料分片；將不同資料分散至多個儲存單位。 | 擴展容量與吞吐，增加跨分片複雜度。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Quorum | Quorum | 法定人數；分散式系統做決策所需的足夠投票。 | 三投票成員通常需至少兩票，依協定。 |
+| Replica | Replica | 複本；從其他節點複寫資料。 | 可能有 lag，不能假設立即一致。 |
+| Shard | Shard | 分片；將資料按規則分散至不同節點或分區。 | 與同資料的 replica 不同。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** ReplicatedMergeTree 提供表資料複寫；Distributed 表提供跨 shard 查詢，兩者不是同一功能。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。
