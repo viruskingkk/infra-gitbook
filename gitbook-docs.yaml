@@ -1,0 +1,10 @@
+$schema: https://api.gitbook.com/openapi.yaml#/components/schemas/GitSyncSiteConfig
+site:
+  title: Albert's Tech Handbook
+  structure:
+    - type: space
+      key: infrastructure-engineering
+      title: Infrastructure Engineering Handbook
+      path: infrastructure-engineering
+      content:
+        directory: ./
