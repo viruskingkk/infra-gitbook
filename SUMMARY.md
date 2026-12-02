@@ -153,3 +153,4 @@
 * [HAProxy 雙後端 Compose Lab](19-labs/haproxy.md)
 * [GitHub Actions、GitLab CI、Drone、Jenkins、Terraform、Ansible 實作](19-labs/ci-iac.md)
 * [Kubernetes Deployment、Service、ConfigMap 完整 Lab](19-labs/kubernetes-web.md)
+* [基礎架構維運手冊與 Kernel 調優](19-labs/infra-operations-handbook.md)
