@@ -53,3 +53,60 @@ docker compose exec cache redis-cli --askpass
 - [產品／技術官方文件](https://redis.io/docs/latest/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 實作：TTL、Cache Aside、記憶體策略與故障排查
+
+```mermaid
+flowchart LR
+ A["Application"] --> C{"Cache hit?"}
+ C -->|Yes| R["Return"]
+ C -->|No| D["Read source DB"]
+ D --> W["Populate cache with TTL"]
+ W --> R
+```
+
+Cache Aside 先查 cache，miss 再查 DB 並回填。資料更新需設計 invalidation、TTL 與競爭；不能假設 cache 和 DB 自動一致。Cache stampede 可透過 jitter、請求合併及受控鎖等方法降低，不應將無限 retry 壓向 DB。
+
+### Redis CLI 練習
+
+先完成 [Redis Compose Lab](../19-labs/redis.md)，進入 redis-cli --askpass，以下為互動命令：
+
+```text
+PING
+SET handbook:order:42 '{"status":"PAID"}' EX 120
+GET handbook:order:42
+TTL handbook:order:42
+HSET handbook:profile:1 name Albert role engineer
+HGETALL handbook:profile:1
+SCAN 0 MATCH handbook:* COUNT 100
+INFO memory
+INFO stats
+INFO persistence
+INFO replication
+```
+
+TTL 回傳 -1 代表 key 無到期時間，-2 代表不存在。SCAN cursor 需持續至 0；COUNT 是提示，不保證每次固定筆數。SCAN 不是 snapshot，需容許重複或變動。
+
+### 配置選擇
+
+| maxmemory-policy | 取捨 |
+|---|---|
+| noeviction | 滿時部分寫入失敗；重要資料仍需容量/錯誤處理 |
+| allkeys-lru / lfu | 可淘汰任何 key，適合純 cache |
+| volatile-lru / ttl | 只淘汰帶 TTL 的適用 key，需確保有候選 |
+
+maxmemory 不代表容器或主機全部 RSS 上限；需預留 replication buffer、allocator、AOF rewrite/fork 等額外記憶體。RDB 為快照；AOF 記錄寫入操作，fsync 策略影響耐久性與效能；持久化不等同獨立備份。
+
+### 問題排查
+
+| 現象 | 優先證據 |
+|---|---|
+| Hit rate 下降 | keyspace_hits/misses 的區間差值、TTL、部署變更 |
+| Evictions 增加 | used_memory、maxmemory、policy、工作集 |
+| 延遲上升 | SLOWLOG（含可能敏感資料）、LATENCY、CPU、big key、網路 |
+| Replica 斷線 | INFO replication、link status、backlog、網路 |
+| AOF rewrite 異常 | INFO persistence、disk space、fork memory |
+
+不使用 KEYS *、FLUSHALL 或無限大批次命令在正式環境排查。管理帳號與應用 ACL 分離，禁止外部直接連 6379。HA 參考 [雙節點 replication](../27-ha-labs/redis-replication.md)、[Redis/Valkey HA](../24-data-ha/redis-valkey-ha.md)、[官方 eviction](https://redis.io/docs/latest/reference/eviction/)。
+
+練習：讓測試 key 自然過期、再驗證 miss；記錄 hit/miss 差值。此次未啟動 Redis。

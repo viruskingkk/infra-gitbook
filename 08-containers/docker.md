@@ -56,3 +56,56 @@ Kubernetes 使用 image、Pod、Deployment；不要把 Docker socket 掛載到�
 - [產品／技術官方文件](https://docs.docker.com/get-started/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 完整實戰：自己建立 Image、限制資源及排障
+
+Docker Engine 管理 image、network、volume 與 container；Dockerfile 是建置指令，Compose 描述多服務。請先依 [官方安裝](https://docs.docker.com/engine/install/) 選 OS 支援方式。Docker group 或 socket 權限通常接近 root，不能任意授予新人。
+
+### 建立第一個自訂 Web Image
+
+在獨立空白目錄建立 Dockerfile 與 index.html：
+
+```dockerfile
+FROM nginx:1.28-alpine
+COPY index.html /usr/share/nginx/html/index.html
+```
+
+```html
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<title>Handbook Lab</title><h1>Docker Lab OK</h1></html>
+```
+
+```bash
+docker build -t handbook-web:lab .
+docker run -d --name handbook-web-lab \
+  --memory 128m --cpus 0.5 \
+  -p 127.0.0.1:8080:80 handbook-web:lab
+curl -fsS http://127.0.0.1:8080/
+docker stats --no-stream handbook-web-lab
+docker inspect --format '{{.State.Status}} {{.State.OOMKilled}}' handbook-web-lab
+docker logs --tail 30 handbook-web-lab
+```
+
+預期頁面顯示 Docker Lab OK。Image tag 為示例系列，正式應固定審核過的 digest。Nginx 例子使用預設 image 使用者，正式需選擇支援 non-root 的 image 並驗證，不直接強制 user 導致服務失敗。
+
+| 問題 | 排查 | 注意 |
+|---|---|---|
+| 容器 exited | docker ps -a / inspect / logs | 檢查 ExitCode、OOMKilled |
+| Port 已占用 | ss -lnt / docker ps | 不任意終止其他服務 |
+| 容器間無法連線 | docker network inspect | 容器 localhost 指自己 |
+| Volume 沒資料 | docker inspect mounts | bind mount 路徑、owner、volume |
+| 磁碟滿 | docker system df | 不直接 system prune -a --volumes |
+
+### 設定與維護
+
+使用 log rotation，控制 image/volume 生命週期，依實際環境設定 healthcheck、memory/CPU、只讀 mount、最小 capability。容器 restart policy 不能替代健康檢查或應用重試。將 secret 移出 Dockerfile、build args 及 Git，避免用 inspect 完整輸出公開憑證。
+
+```bash
+docker stop handbook-web-lab
+docker rm handbook-web-lab
+# 如確定無其他用途，再清除本 Lab 的 image
+docker image rm handbook-web:lab
+```
+
+僅刪除本練習的具名資源。未在本次工作啟動容器；以上是預期輸出。延伸：[Compose](compose.md)、[Kubernetes](kubernetes.md)。

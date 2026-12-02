@@ -52,3 +52,53 @@ docker exec kafka-lab /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhos
 - [產品／技術官方文件](https://kafka.apache.org/40/getting-started/quickstart/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 實戰：完整訊息收發、Consumer Group、Offset 與 Lag
+
+Kafka 不是傳統「讀取即刪除」的 queue。訊息按 retention 保留；consumer group 用 offset 追蹤進度，不同 group 可以各自重播。partition 內有順序，跨 partition 不保證全域順序。
+
+```mermaid
+flowchart LR
+ P["Producer key"] --> A["Partition 0"]
+ P --> B["Partition 1"]
+ A --> C["Consumer A / group 1"]
+ B --> D["Consumer B / group 1"]
+ A --> E["Independent group 2"]
+ B --> E
+```
+
+### 單節點 Lab 收發
+
+先依前文啟動具名 kafka-lab 容器、確認 image 與 broker ready。以下使用官方 image 內 CLI，建立獨立 topic，RF=1 僅適合 Lab。
+
+```bash
+docker exec kafka-lab /opt/kafka/bin/kafka-topics.sh \
+ --bootstrap-server localhost:9092 --create --topic handbook-orders \
+ --partitions 2 --replication-factor 1
+printf 'order-1:PAID\norder-2:NEW\n' | docker exec -i kafka-lab \
+ /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 \
+ --topic handbook-orders --property parse.key=true --property key.separator=:
+docker exec kafka-lab /opt/kafka/bin/kafka-console-consumer.sh \
+ --bootstrap-server localhost:9092 --topic handbook-orders \
+ --group handbook-demo --from-beginning --max-messages 2 --timeout-ms 15000
+docker exec kafka-lab /opt/kafka/bin/kafka-consumer-groups.sh \
+ --bootstrap-server localhost:9092 --describe --group handbook-demo
+```
+
+預期讀到兩筆（順序可能依 partition 而不同）；console consumer offset 提交具時間差，group 命令需等狀態穩定。若先前 group 已消費，不一定重讀；使用全新測試 group，不修改正式 group offset。
+
+### Production 配置與維運
+
+| 設定 | 觀念 |
+|---|---|
+| partitions | 影響並行與 key 分布；過多增加 metadata/資源 |
+| replication.factor | 每 partition 副本數；受 broker 數限制 |
+| min.insync.replicas + acks=all | 一致性及可用性取捨 |
+| retention.ms / bytes | 保存期限／空間；不是無限儲存 |
+| max.poll.interval.ms | consumer 長時間處理可能 rebalance |
+
+假設 1,000 msg/s、平均 1 KiB，單日約 88.5 GB 原始資料（十進位），RF=3、保留 7 天約 1.86 TB，尚未考慮壓縮、索引、headroom 與實際流量。不能單以磁碟容量取代 broker 網路/IO 壓測。
+
+Lag 增加時先查 produce rate、consume rate、partition skew、consumer error、DB latency 及 rebalance；ISR 縮小另查 broker/disk/network。避免直接 reset offset 或刪 topic。備份與跨叢集複寫、ACL/TLS、Schema 相容及冪等需另行設計。
+
+延伸：[Kafka HA](../25-mq-ha/kafka-ha.md)、[訊息可靠性](../25-mq-ha/delivery-semantics.md)。本次未實機運行 Kafka；以上為預期行為。

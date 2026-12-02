@@ -54,3 +54,64 @@ kubectl rollout status deployment/demo-web -n demo-stage --timeout=120s
 - [產品／技術官方文件](https://kubernetes.io/docs/concepts/security/multi-tenancy/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 實戰：從 DEV 到 PROD 的完整發布契約
+
+假設訂單服務 web-api 已產出 image digest。DEV 可以快速迭代，Stage 進行整合測試，UAT 由業務驗收，PROD 僅由核准的交付身份部署。不同組織可合併 QA/Stage，不應硬套名稱。
+
+| 環境 | 資料 | 權限 | 主要 Gate |
+|---|---|---|---|
+| DEV | 合成資料 | RD 可操作授權資源 | 單元測試、lint |
+| QA/Stage | 去識別測試資料 | QA / CI 執行測試 | Integration、Scan |
+| UAT | 核准驗收資料 | 業務驗收、受控部署 | Acceptance、回歸 |
+| PROD | 真實資料 | 最小權限 pipeline/運維 | Change approval、Smoke、監控 |
+
+```mermaid
+flowchart LR
+ C["Commit"] --> B["Build once / scan"]
+ B --> S["Stage: digest"]
+ S --> U["UAT: same digest"]
+ U --> A["Production approval"]
+ A --> P["Canary / rollout"]
+ P --> V{"Business smoke OK?"}
+ V -->|Yes| D["Record release"]
+ V -->|No| R["Stop and evaluate rollback"]
+```
+
+### Repo 及配置設計
+
+```text
+app-repo/
+  src/
+  tests/
+  Dockerfile
+infra-repo/
+  base/
+  overlays/dev/
+  overlays/stage/
+  overlays/uat/
+  overlays/prod/
+  release-records/
+```
+
+同一 artifact digest 不代表配置完全相同。環境差異應由 overlay、secret reference、DB endpoint、resource quota 與網路規則管理；不能把 PROD 憑證複製到 DEV。產出版本清單包含 commit、image digest、config revision、DB migration、批准與測試結果。
+
+### 真正的回滾決策
+
+| 變更類型 | 可能回復方式 | 不能忽略 |
+|---|---|---|
+| Image / config | Revert Git 或既有 Deployment revision | 相依版本與資料 schema |
+| DB migration | 相容的 forward fix 或核准還原 | 已寫入新資料可能不能安全降版 |
+| Infra | 審核反向 plan | 資源重建可能毀損資料 |
+| DNS/LB | 回切流量 | TTL、舊站容量、資料 writer |
+
+```bash
+kubectl config current-context
+kubectl -n handbook-lab get deployment demo-web -o jsonpath='{.spec.template.spec.containers[*].image}'
+kubectl -n handbook-lab rollout history deployment/demo-web
+kubectl -n handbook-lab rollout status deployment/demo-web --timeout=120s
+```
+
+僅在既有 [K8s Lab](../19-labs/kubernetes-web.md) 執行。完成發布後保存 HTTP、交易、日誌及 error rate，而不只看 rollout status。GitOps 若管理此 Deployment，應透過 Git revert 避免 controller 覆蓋手動變更。
+
+**練習：** 模擬一個新版本 readiness failure，寫出 GO/NO-GO、停損條件與核准人；不使用真實 PROD 帳號。交付一份 release record 及回切演練紀錄。

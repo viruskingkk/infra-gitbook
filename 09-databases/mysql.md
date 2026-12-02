@@ -55,3 +55,68 @@ docker compose exec db mysql -uroot -p -e 'SHOW GLOBAL STATUS LIKE "Threads_conn
 - [產品／技術官方文件](https://dev.mysql.com/doc/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 實戰：InnoDB、索引、交易、配置與備份
+
+### 建置環境
+
+選擇 OS 支援的 MySQL 官方 repository 或 [MySQL 8.4 Compose Lab](../19-labs/mysql.md)，不要假設 OS 的 mysql 套件一定是 MySQL 8.4（也可能為其他版本或 MariaDB）。先確認 server version、資料目錄、port、TLS、身份與持久化。
+
+```sql
+SELECT VERSION();
+SHOW VARIABLES WHERE Variable_name IN
+('port','datadir','innodb_buffer_pool_size','max_connections','slow_query_log','long_query_time','gtid_mode','log_bin');
+SHOW GLOBAL STATUS LIKE 'Threads_connected';
+SHOW GLOBAL STATUS LIKE 'Threads_running';
+```
+
+### 索引練習（空白 Lab DB）
+
+```sql
+CREATE TABLE handbook_orders (
+ id bigint AUTO_INCREMENT PRIMARY KEY,
+ customer_id int NOT NULL,
+ status varchar(16) NOT NULL,
+ created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+INSERT INTO handbook_orders(customer_id,status) VALUES
+(42,'PAID'),(43,'NEW'),(42,'NEW'),(44,'PAID');
+EXPLAIN SELECT id FROM handbook_orders WHERE customer_id=42 AND status='PAID';
+CREATE INDEX ix_customer_status ON handbook_orders(customer_id,status);
+EXPLAIN SELECT id FROM handbook_orders WHERE customer_id=42 AND status='PAID';
+```
+
+四筆資料可能仍採全表掃描，因為全表成本較低。讀懂 key、type、rows、Extra，不強迫 planner 使用索引。用可控合成資料擴充後再比較。交易使用 START TRANSACTION / COMMIT / ROLLBACK，DDL 有隱式提交限制，不能假設所有 DDL 可 rollback。
+
+### 日常故障定位
+
+| 症狀 | 檢查 | 不建議 |
+|---|---|---|
+| 連線過多 | Threads_connected/running、pool、長查詢 | 無限調高 max_connections |
+| 鎖等待 | performance_schema.data_lock_waits、InnoDB status | 隨意 kill 所有 session |
+| 慢查詢 | EXPLAIN、slow log、buffer / IO | 所有欄位都建索引 |
+| Replica lag | SHOW REPLICA STATUS、GTID、IO/SQL thread | 盲目跳過 replication error |
+| Disk 成長 | binlog、table、undo、backup retention | 直接刪 MySQL data files |
+
+```sql
+SHOW ENGINE INNODB STATUS\G
+SELECT * FROM performance_schema.data_lock_waits;
+SHOW VARIABLES LIKE 'slow_query_log%';
+SHOW VARIABLES LIKE 'long_query_time';
+```
+
+完整 query log 可能含個資及密碼，需審查與保留政策。慢日誌在核准環境依負載設定，持續監控磁碟。Buffer pool 大小由工作集、主機其他程序及實測決定。
+
+### 邏輯備份流程
+
+對 InnoDB 測試表可用 mysqldump --single-transaction；不涵蓋所有非交易表與同時 DDL 的一致性。使用已核准的 client option file（權限 0600）或安全憑證方式，不將密碼寫在命令列。
+
+```bash
+umask 077
+mysqldump --defaults-extra-file=/path/to/lab-client.cnf \
+  --single-transaction --no-tablespaces --set-gtid-purged=OFF lab > lab.sql
+# 先建立獨立空白 restore_lab 資料庫，再以核准身份還原
+mysql --defaults-extra-file=/path/to/lab-client.cnf restore_lab < lab.sql
+```
+
+替換路徑、連線與身份；需確認 dump 指令成功（exit code），再核對筆數、業務資料及還原時間。GTID/PITR、roles、routines、events 依需求另行處理。參考：[mysqldump](https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html) · [EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/using-explain.html) · [MySQL HA](../24-data-ha/mysql-ha.md)。尚未實機驗證。
