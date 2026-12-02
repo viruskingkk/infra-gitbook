@@ -1,18 +1,43 @@
 # Albert's Infrastructure Engineering Handbook
 
-企業基礎架構、DevOps 與 SRE 實戰手冊
+企業基礎架構、DevOps、SRE、OPS 與 Platform Engineering 實戰知識庫
 
-我是周家駿（Albert），具備 13–14 年 IT 實務、7 年以上 DevOps／SRE 及約 10 年正式人員管理經驗。從實體機房、Linux、虛擬化、多雲平台，到 Kubernetes、自動化、可觀測性及團隊治理，我希望將實際經驗轉化為可以重複使用的工程知識。
+我是周家駿（Albert），具備 13–14 年 IT 實務、7 年以上 DevOps／SRE 及約 10 年正式人員管理經驗。從實體機房、虛擬化、Linux、網路、雲端及容器，到資料庫、中介件、自動化、監控、資安及團隊治理，希望將實際工程經驗轉化為可以重複使用的技術知識。
 
-## 閱讀方式
+## 從零開始的學習路線
 
-本手冊區分個人實績、通用設計方案及假設情境。指令與架構範例應先在獲准的 Lab 驗證，不能直接套用正式環境。公開內容不含企業內部主機位置、客戶資訊、憑證或未公開架構。
+```mermaid
+flowchart LR
+  A["新人：Linux / Network / Git"] --> B["Docker / Compose"]
+  B --> C["Database / MQ / Proxy"]
+  C --> D["Kubernetes / CI-CD / IaC"]
+  D --> E["Monitoring / Logging / SRE"]
+  E --> F["Security / HA / DR / Governance"]
 
-- 初學或排障：從基礎架構與可靠性開始。
-- 平台工程：閱讀 Kubernetes、CI/CD、Terraform 與 AWX。
-- 技術管理：閱讀遷移、成本、資安與知識傳承。
-- 面試或合作：閱讀工程實績與作品集索引。
+```
+
+目前收錄 **95 篇技術文章與 Lab**，原有實務案例保留，新增產品教學與可複製配置。
+
+| 我想學習 | 從這裡開始 |
+| --- | --- |
+| 完全沒有經驗 | [新人學習地圖](07-learning/roadmap.md) |
+| 環境與維運流程 | [環境生命週期](07-learning/environment-lifecycle.md)、[OPS Runbook](07-learning/ops-runbook.md) |
+| Docker / Kubernetes | [Docker](08-containers/docker.md)、[Kubernetes](08-containers/kubernetes.md)、[完整 K8s Lab](19-labs/kubernetes-web.md) |
+| SQL / NoSQL | [資料庫選型](09-databases/selection.md)、[Redis](10-nosql/redis.md) |
+| MQ | [MQ 選型](11-messaging/selection.md) |
+| 日誌、監控 | [Logging 架構](12-logging/architecture.md)、[監控整合 Lab](19-labs/monitoring.md) |
+| Proxy / LB | [Nginx](14-network/nginx.md)、[HAProxy](14-network/haproxy.md)、[AWS ELB](14-network/aws-elb.md) |
+| CI/CD / GitOps / IaC | [Git](15-git-ci/git.md)、[Argo CD](16-gitops-iac/argocd.md)、[實作 Lab](19-labs/ci-iac.md) |
+| 安全與治理 | [IAM](17-security/iam.md)、[資安事故](17-security/incident-security.md) |
+| 實際工程成果 | [個人工程實績與作品集](06-portfolio/engineering-cases.md) |
+
+## 如何閱讀每一篇
+
+先看用途與架構圖，再做隔離 Lab、觀察驗收結果，最後了解 Production 調校、權限、備份及排障。產品版本、安裝路徑及環境不同時，請以官方文件及實際測試為準。
+
+- 個人實績、通用教學、假設架構分開呈現；未主張所有工具均為本人已完成的正式環境案例。
+- 可複製配置及指令為學習範例，非本次實機驗證結果。複雜分散式產品及託管服務提供產品適用的安裝途徑，而非虛構通用 Compose 或 Kubernetes YAML。
+- 不含企業內部位址、客戶資料、憑證或未公開架構。正式環境操作須依權限與變更制度。
 
 [個人技術作品集](https://viruskingkk.github.io/resume/) · [GitHub](https://github.com/viruskingkk)
 
-本書為持續更新的第一批原創技術筆記，非官方產品文件；各方案仍需依環境與版本驗證。

@@ -1,0 +1,56 @@
+# Prometheus：Metrics、PromQL 與 Alert Rules
+
+> **學習目標：** 拉取式時序資料、告警規則。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
+
+## 1. 這是什麼？
+
+Prometheus 定期 scrape metrics；counter/gauge/histogram 各有用途。PromQL 聚合應注意 label 及分母。
+
+## 2. 架構與流程
+
+```mermaid
+flowchart LR
+  N0["Exporter / App"]
+  N1["Prometheus scrape"]
+  N2["TSDB"]
+  N3["Rule evaluation"]
+  N0 --> N1
+  N1 --> N2
+  N2 --> N3
+```
+
+箭頭表示概念上的資料或操作流向，不代表固定的實際部署拓撲。
+
+## 3. 安裝與初次操作
+
+使用下方 Prometheus Compose Lab，設定 scrape 自身或 node exporter；開啟 localhost:9090。
+
+**完整可複製練習配置：** [開啟 Lab](../19-labs/monitoring.md)。
+
+### 操作指令／查詢範例
+
+```bash
+curl -fsS http://127.0.0.1:9090/-/ready
+# Web UI: up
+# rate(prometheus_http_requests_total[5m])
+```
+
+## 4. 怎麼知道成功？
+
+Targets UP；測試 query 與告警規則。不同版本 metric 名稱可能不同。
+
+## 5. Kubernetes／容器部署方法
+
+採 Prometheus Operator/kube-prometheus-stack（維護中的 chart），ServiceMonitor/PodMonitor 配合 selector 與 RBAC。
+
+## 6. 維護、調校與排障
+
+監控 cardinality、samples、scrape duration、TSDB disk；設定 retention、remote write、recording rules 及資源。
+
+先確認實際症狀、保存指標及日誌，再變更設定；以調整前後相同負載測量成果。升級前確認版本相容性、備份及回復方式，正式環境不得直接使用 Lab 密碼或公開管理 port。
+
+## 7. 官方文件
+
+- [產品／技術官方文件](https://prometheus.io/docs/introduction/overview/)
+- [Linux 主機排查](../01-foundations/linux-diagnostics.md)
+- [事故應變](../04-reliability/incident-response.md)
