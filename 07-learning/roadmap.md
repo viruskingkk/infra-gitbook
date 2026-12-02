@@ -1,5 +1,22 @@
 # 新人學習地圖：DevOps、SRE、OPS、Infra
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Infra | Infrastructure | 基礎架構；提供運算、網路、儲存等服務底座。 | 例如管理 VM、機房與雲端資源。 |
+| OPS | Operations | 維運；維持服務正常運作的日常工作。 | 巡檢、值班、變更及事故處理。 |
+| DevOps | Development and Operations | 整合開發與維運的協作與交付方式，不是單一工具。 | 透過 CI/CD 減少人工發布。 |
+| SRE | Site Reliability Engineering | 網站可靠性工程；以軟體工程方法提升服務可靠性。 | 用 SLO 衡量使用者體驗。 |
+| CI/CD | Continuous Integration / Continuous Delivery or Deployment | 持續整合及交付／部署的工程流程。 | 測試、建置、核准、發布、驗證。 |
+| CLI | Command-Line Interface | 命令列介面。 | kubectl、aws cli。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+| systemd | systemd | Linux 服務與系統管理元件。 | systemctl 查服務、journalctl 查日誌。 |
+| Git | Git | 分散式版本控制系統。 | 保存程式及配置變更歷史。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 四種角色的差異、共同能力與學習順序。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

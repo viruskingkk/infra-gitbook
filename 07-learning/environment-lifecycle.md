@@ -1,5 +1,28 @@
 # DEV / QA / Stage / UAT / PROD 環境與發布流程
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| PROD | Production | 正式營運環境。 | 真實客戶與資料，受控發布。 |
+| DEV | Development | 開發環境。 | 使用合成資料驗證功能。 |
+| QA | Quality Assurance | 品質保證；測試與驗證流程或環境。 | 整合、回歸測試。 |
+| Stage | Staging | 預備或整合驗證環境；定義依組織。 | 驗證 artifact 與設定。 |
+| UAT | User Acceptance Testing | 使用者驗收測試。 | 業務確認核心情境。 |
+| Rollback | Rollback | 回滾；將版本或配置回到已知可用狀態。 | 應用回滾不等於資料庫回復。 |
+| Git | Git | 分散式版本控制系統。 | 保存程式及配置變更歷史。 |
+| Pipeline | Pipeline | 工作流水線；依條件執行一系列任務。 | GitLab validate→deploy。 |
+| Artifact | Artifact | 工作產出；可保存的建置或測試結果。 | image、報告或二進位檔案。 |
+| Overlay | Kustomize overlay | 覆蓋層；在共用 base 上套用環境差異。 | overlays/prod。 |
+| Infra | Infrastructure | 基礎架構；提供運算、網路、儲存等服務底座。 | 例如管理 VM、機房與雲端資源。 |
+| Repo | Repository | 儲存庫；保存版本化檔案與歷史。 | GitHub repo。 |
+| Commit | Commit | 版本控制中的變更快照紀錄。 | 可追蹤某次配置更新。 |
+| CI | Continuous Integration | 持續整合；頻繁整合及自動驗證變更。 | lint、test、build。 |
+| GitOps | GitOps | 以版本控制保存期望狀態，透過控制器等方式持續調和。 | Argo CD 監看 Git 與 Kubernetes 差異。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 環境隔離、版本提升、核准及回滾。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

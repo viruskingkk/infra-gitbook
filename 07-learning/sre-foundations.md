@@ -1,5 +1,19 @@
 # SRE：SLI、SLO、SLA、Error Budget
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| SLO | Service Level Objective | 服務水準目標；對 SLI 設定的內部目標。 | 月成功率 99.9%。 |
+| SLI | Service Level Indicator | 服務水準指標；實際量測的可靠性數值。 | 有效請求成功率。 |
+| SLA | Service Level Agreement | 服務水準協議；與客戶約定的承諾及條件。 | 違約可能有補償，依合約。 |
+| Error Budget | Error Budget | 錯誤預算；在 SLO 內容許的失敗量。 | 99.9% 請求型 SLO 容許 0.1% 有效請求失敗。 |
+| MTTR | Mean Time to Recovery / Repair | 平均復原或修復時間；需先定義計算起訖。 | 統計多次事故，不將單次成果當平均值。 |
+| SRE | Site Reliability Engineering | 網站可靠性工程；以軟體工程方法提升服務可靠性。 | 用 SLO 衡量使用者體驗。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 以使用者體驗衡量可靠性。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

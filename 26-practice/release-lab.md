@@ -1,5 +1,22 @@
 # 演練：版本發布、Smoke Test、回滾與資料相容性
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Smoke Test | Smoke Test | 冒煙測試；快速確認部署後核心功能可用。 | HTTP 200 加上關鍵交易驗證。 |
+| Artifact | Artifact | 工作產出；可保存的建置或測試結果。 | image、報告或二進位檔案。 |
+| Canary | Canary release | 金絲雀發布；先讓小部分工作負載或流量使用新版本。 | 驗證正常才擴大。 |
+| Rollback | Rollback | 回滾；將版本或配置回到已知可用狀態。 | 應用回滾不等於資料庫回復。 |
+| CI/CD | Continuous Integration / Continuous Delivery or Deployment | 持續整合及交付／部署的工程流程。 | 測試、建置、核准、發布、驗證。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+| Git | Git | 分散式版本控制系統。 | 保存程式及配置變更歷史。 |
+| Commit | Commit | 版本控制中的變更快照紀錄。 | 可追蹤某次配置更新。 |
+| GitOps | GitOps | 以版本控制保存期望狀態，透過控制器等方式持續調和。 | Argo CD 監看 Git 與 Kubernetes 差異。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 版本可回滾不代表資料可回滾；先定義 artifact、環境和驗證。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。
