@@ -1,5 +1,18 @@
 # Terraform 自助式建置與 IaC
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| IaC | Infrastructure as Code | 基礎架構即程式碼；以可版本化配置管理基礎設施。 | Terraform module、Ansible playbook。 |
+| Plan | Terraform plan | 預覽基礎架構變更。 | 審核將新增、更新或刪除哪些資源。 |
+| Apply | Terraform apply | 執行 Terraform 變更。 | 依核准 plan 與身份執行。 |
+| State | Terraform state | Terraform 記錄資源與配置關聯的狀態資料。 | 可能含敏感資訊，需要保護與鎖定。 |
+| Git | Git | 分散式版本控制系統。 | 保存程式及配置變更歷史。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 ## 我的實績
 
 曾自行實作可從 Web 介面選擇架構的 Terraform EKS 建置工具，將環境建置時間從約 3～4 天縮短至 1 天。這是過往案例，不代表所有叢集或架構都能在一天完成。

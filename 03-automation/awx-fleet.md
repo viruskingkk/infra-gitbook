@@ -1,5 +1,17 @@
 # AWX 千台主機治理與批次安全
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| AWX | AWX | Ansible 自動化的 Web/API、權限及任務治理平台。 | Job Template、Inventory、Audit。 |
+| Inventory | Ansible inventory | 清冊；定義受管主機與分組。 | 按環境及故障域分批。 |
+| Playbook | Ansible playbook | 以 YAML 定義自動化任務的檔案。 | 主機巡檢。 |
+| Job Template | Job template | AWX 可重複執行的工作配置。 | 限定 playbook、清冊與憑證。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 ## 我的實績
 
 過去自行建立 AWX，集中管理千台以上 EC2 與地端主機。以 Inventory 分群及批次執行腳本，將一項原先需 1～2 天的人工操作縮短至約 30 分鐘。這不是完整 OS Patch 的工時承諾。

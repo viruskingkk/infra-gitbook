@@ -1,5 +1,22 @@
 # Yearning：SQL 審核、工單與受控變更
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Yearning | Yearning | SQL 審核、工單及受控執行工具，支援範圍依版本。 | 開發提交 SQL，核准後執行。 |
+| DDL | Data Definition Language | 定義或變更資料庫結構的 SQL 類別。 | CREATE TABLE、ALTER TABLE。 |
+| DBA | Database Administrator | 資料庫管理員；負責權限、備份、效能及受控資料變更。 | 審核高風險 SQL。 |
+| Audit | Audit | 稽核；記錄並查核誰在何時做了什麼。 | 審核正式環境部署紀錄。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| Repo | Repository | 儲存庫；保存版本化檔案與歷史。 | GitHub repo。 |
+| SSO | Single Sign-On | 單一登入；以共用身分系統登入支援的應用。 | 企業 IdP 整合。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+| Docker Compose | Docker Compose | 以 YAML 描述單機多容器服務。 | Web、DB 與 network 一起啟動。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 資料庫 SQL Review、Approval、Audit。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

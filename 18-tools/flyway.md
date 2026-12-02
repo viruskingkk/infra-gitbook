@@ -1,5 +1,19 @@
 # Flyway：Database Migration、版本與 Schema History
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Flyway | Flyway | 資料庫版本遷移工具，以版本化 SQL 或支援的 migration 管理 schema。 | 用 V1__create_demo.sql 建立第一版結構。 |
+| Schema | Database schema | 資料庫中表、欄位、索引等結構的定義。 | 發布前確認新舊程式相容。 |
+| Checksum | Checksum | 內容校驗值；用來辨識已執行 migration 是否被修改。 | validate 失敗先查版本差異。 |
+| Pipeline | Pipeline | 工作流水線；依條件執行一系列任務。 | GitLab validate→deploy。 |
+| CLI | Command-Line Interface | 命令列介面。 | kubectl、aws cli。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 資料庫版本控制。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

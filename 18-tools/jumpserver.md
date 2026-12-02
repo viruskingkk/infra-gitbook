@@ -1,5 +1,19 @@
 # JumpServer：堡壘機、資產與稽核
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| JumpServer | JumpServer | 集中管理特權存取、資產與工作階段稽核的堡壘機平台。 | 工程師透過核准入口連線至主機。 |
+| Session | Session | 一次已建立的連線或操作工作階段。 | 會話錄影與操作紀錄可供稽核。 |
+| MFA | Multi-Factor Authentication | 多因素驗證。 | 密碼加安全金鑰或其他獨立因素。 |
+| PAM | Privileged Access Management | 特權存取管理。 | 堡壘機、核准及操作稽核。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| PVC | PersistentVolumeClaim | 持久卷申請；工作負載提出的儲存需求。 | 由 StorageClass 或既有 PV 提供。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 集中管理運維存取與工作階段。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？
