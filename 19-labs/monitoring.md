@@ -1,5 +1,22 @@
 # Prometheus、Grafana、Alertmanager 整合 Lab
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Prometheus | Prometheus | 抓取、保存及查詢時序指標的監控系統。 | 使用 PromQL 查詢。 |
+| Grafana | Grafana | 多資料來源的儀表板與告警平台。 | 呈現 CPU、延遲及錯誤率。 |
+| Alertmanager | Alertmanager | 處理 Prometheus 告警的分組、抑制、靜音及通知。 | 將相同事故的通知合併。 |
+| Docker Compose | Docker Compose | 以 YAML 描述單機多容器服務。 | Web、DB 與 network 一起啟動。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+| Image | Container image | 容器映像；包含應用與執行環境的封裝模板。 | 用 digest 確認部署版本。 |
+| Digest | Content digest | 內容雜湊；用來辨識特定 artifact 內容。 | sha256 比可變 tag 更適合固定版本。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| Operator | Kubernetes Operator | 以控制器封裝應用維運知識的部署模式。 | 自動管理 DB 拓撲，仍需驗收。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 **目標：** 在個人電腦或隔離 VM 以 Docker Compose 啟動單機學習服務。對外 port：9090 / 3000 / 9093（僅綁 127.0.0.1）。
 
 ## 準備

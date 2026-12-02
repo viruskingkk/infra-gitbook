@@ -1,5 +1,23 @@
 # MongoDB Compose Lab
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Index | Database index | 索引；加快特定查詢的資料結構。 | 同時增加寫入與儲存成本。 |
+| BSON | Binary JSON | MongoDB 使用的二進位文件表示格式。 | 支援比一般 JSON 更多資料型別。 |
+| Oplog | Operations log | MongoDB Replica Set 的變更操作日誌。 | oplog window 太短可能需 initial sync。 |
+| Replica Set | Replica Set | MongoDB 的複寫成員組合。 | 選舉 primary，非資料分片本身。 |
+| Docker Compose | Docker Compose | 以 YAML 描述單機多容器服務。 | Web、DB 與 network 一起啟動。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+| Image | Container image | 容器映像；包含應用與執行環境的封裝模板。 | 用 digest 確認部署版本。 |
+| Digest | Content digest | 內容雜湊；用來辨識特定 artifact 內容。 | sha256 比可變 tag 更適合固定版本。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| Operator | Kubernetes Operator | 以控制器封裝應用維運知識的部署模式。 | 自動管理 DB 拓撲，仍需驗收。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 **目標：** 在個人電腦或隔離 VM 以 Docker Compose 啟動單機學習服務。對外 port：27017（僅綁 127.0.0.1）。
 
 ## 準備
