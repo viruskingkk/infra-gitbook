@@ -152,6 +152,8 @@ CE（Customer Edge）是企業端路由器；PE（Provider Edge）是電信商�
 
 ## 5. IPAM、VLAN、ASN 與路由設計
 
+> **名詞備註：** IPAM（IP Address Management，IP 位址管理）負責網段分配；VLAN（Virtual Local Area Network，虛擬區域網路）區隔二層網路；ASN（Autonomous System Number，自治系統編號）辨識路由管理域；BGP（Border Gateway Protocol，邊界閘道協定）交換可達網段，不是專線本身，也不提供加密。電路 Up、BGP Established、路由可轉送、業務正常是不同驗收層級。
+
 使用 [多雲 IPAM 手冊](multi-cloud.md) 的虛構網段。以下僅示例，不是雲端實際配發 BGP IP 或 VLAN。
 
 | 用途 | CIDR / IP | 說明 |
@@ -181,6 +183,8 @@ BGP 透過 TCP 179 建立鄰居並交換 prefix。AS_PATH 可防止部分迴圈�
 只廣告核准 prefix，不把 0.0.0.0/0、整個 RFC1918 或其他客戶路由意外送往雲端。雙雲之間的 transit 預設禁止；需要時獨立核准，避免 route leak 與非預期費用。BGP 鄰居 Established 只代表 session 成功，不代表 route accepted、installed 或應用可達。
 
 ## 6. 地端 Router BGP 設定練習
+
+> **名詞備註：** prefix-list 是前綴清單；route-map 是路由政策；remote-as 是鄰居 ASN；router-id 是 BGP 識別值；address-family ipv4 unicast 是 IPv4 單播路由族。RIB（Routing Information Base）是路由資訊庫；FIB（Forwarding Information Base）是實際轉送資訊庫。
 
 使用獨立 FRRouting Lab 或 GNS3/EVE-NG 類型隔離環境。先將兩台模擬路由器接在無外網的測試 L2 網路，設定 A=192.0.2.1/30、B=192.0.2.2/30；再配置各自的測試 LAN 或 loopback，確保下列 network prefix 已存在於 RIB（FRR network import-check）。不要將這些文件 IP、ASN、設定直接套到企業設備。
 
@@ -237,6 +241,8 @@ ip route get 10.10.10.10
 
 ## 7. 私網 DNS：讓雲端與地端都能解析
 
+> **名詞備註：** DNS（Domain Name System，網域名稱系統）負責名稱解析；Resolver 是解析器；Conditional forwarding 是依網域尾碼轉送；Split-horizon DNS 是依查詢來源提供不同解析結果。例如內網解析為私有 IP，外網使用公開入口。
+
 假設地端內部網域為 corp.example（虛構），雲端內部服務為 cloud.corp.example。公司 DNS 與雲端 DNS Resolver 採條件轉送，而非將 private zone 發布到 Internet。
 
 | 來源 | 查詢 suffix | 轉送目標 |
@@ -268,6 +274,8 @@ dig +tcp @10.90.10.53 api.cloud.corp.example A
 Kubernetes 的 Pod 到 IDC 流量可能使用 Pod IP 或 node SNAT IP，依 CNI、SNAT、egress gateway 配置而異。先用 IDC 防火牆 log 確認實際來源，再制定規則。Service ClusterIP 通常不是可直接跨 WAN 路由的服務入口；使用 Internal LB 或核准 Gateway。私有 K8s API endpoint 需有管理網路、DNS、雲端 IAM 及 Kubernetes RBAC。
 
 ## 9. 專線 HA 與 VPN 回切
+
+> **名詞備註：** HA（High Availability，高可用）不是永不中斷；Failover 是故障切換，Failback 是回切；ECMP（Equal-Cost Multi-Path）是等成本多路徑；BFD（Bidirectional Forwarding Detection）是雙向轉送偵測，須雙端支援。路由收斂與業務恢復時間不同。
 
 主線＋備線都可以設成 active/active 或 active/standby，視產品 ECMP 與防火牆狀態而定。主備策略必須在**雙方向**驗證；單側 local preference 不足以控制雙向流量。非對稱路由可能導致 stateful firewall 丟包。VPN 可選擇獨立 Internet 線路備援，但要確認吞吐、MTU、加密及 BGP 路由優先順序。
 
