@@ -1,0 +1,42 @@
+services:
+  primary:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${LAB_PASSWORD:?Set LAB_PASSWORD}
+      POSTGRES_DB: lab
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?Set REPLICATION_PASSWORD}
+    command: ["postgres", "-c", "wal_level=replica", "-c", "max_wal_senders=10", "-c", "wal_keep_size=128MB"]
+    volumes:
+      - primary-data:/var/lib/postgresql/data
+      - ./init-primary.sh:/docker-entrypoint-initdb.d/10-replication.sh:ro
+    networks: [lab]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lab -d lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  replica:
+    image: postgres:16
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?Set REPLICATION_PASSWORD}
+    entrypoint: ["bash", "/scripts/start-replica.sh"]
+    volumes:
+      - replica-data:/var/lib/postgresql/data
+      - ./start-replica.sh:/scripts/start-replica.sh:ro
+    networks: [lab]
+    depends_on:
+      primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lab -d lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+networks:
+  lab:
+    internal: true
+volumes:
+  primary-data:
+  replica-data:

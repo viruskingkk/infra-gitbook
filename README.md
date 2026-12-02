@@ -16,7 +16,7 @@ flowchart LR
 
 ```
 
-目前收錄 **139 篇技術文章與 Lab**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
+目前收錄 **142 篇技術文章與 Lab**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
 
 | 我想學習 | 從這裡開始 |
 | --- | --- |
@@ -35,6 +35,7 @@ flowchart LR
 | 網路設備與機房治理 | [設備配置管理](23-network-ops/network-device-management.md)、[機房與 Storage](23-network-ops/datacenter-storage.md) |
 | DB / MQ Production HA | [PostgreSQL HA](24-data-ha/postgresql-ha.md)、[Kafka HA](25-mq-ha/kafka-ha.md)、[訊息可靠性](25-mq-ha/delivery-semantics.md) |
 | 新人實戰與故障演練 | [30 天學習清單](26-practice/learning-checklist.md)、[DR 演練](26-practice/disaster-recovery-drill.md) |
+| HA 與備份實作 | [PostgreSQL 主從](27-ha-labs/postgresql-replication.md)、[Redis 主從](27-ha-labs/redis-replication.md)、[備份還原](27-ha-labs/postgresql-restore.md) |
 | 實際工程成果 | [個人工程實績與作品集](06-portfolio/engineering-cases.md) |
 
 ## 如何閱讀每一篇

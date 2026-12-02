@@ -218,3 +218,9 @@
 * [演練：版本發布、Smoke Test、回滾與資料相容性](26-practice/release-lab.md)
 * [DR 演練：以實際還原驗證 RTO / RPO](26-practice/disaster-recovery-drill.md)
 * [新人 30 天學習與驗收清單](26-practice/learning-checklist.md)
+
+## 27｜HA 與備份還原實作 Lab
+
+* [PostgreSQL 雙節點 Streaming Replication 實作](27-ha-labs/postgresql-replication.md)
+* [Redis 雙節點 Replication 實作](27-ha-labs/redis-replication.md)
+* [PostgreSQL 備份還原與資料比對實作](27-ha-labs/postgresql-restore.md)
