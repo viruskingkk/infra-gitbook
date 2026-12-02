@@ -1,5 +1,28 @@
 # PostgreSQL：安裝、SQL、備份與調校
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| SQL | Structured Query Language | 結構化查詢語言；操作關聯式資料等系統。 | SELECT、INSERT、UPDATE。 |
+| DB | Database | 資料庫；持久管理與查詢資料的系統或資料集合。 | 訂單資料庫。 |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| WAL | Write-Ahead Log | 預寫式日誌；先記錄變更再更新資料頁等結構。 | PostgreSQL 恢復及 streaming replication；SQLite 也有自己的 WAL。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| EXPLAIN | EXPLAIN | 顯示查詢執行計畫的 SQL 指令。 | EXPLAIN ANALYZE 可能真的執行查詢。 |
+| autovacuum | Autovacuum | PostgreSQL 自動清理及統計維護機制。 | 不宜無條件停用。 |
+| Cache | Cache | 快取；保存可快速讀取的資料副本。 | 降低 DB 讀取負擔，需設計失效。 |
+| ACID | Atomicity, Consistency, Isolation, Durability | 交易的原子性、一致性、隔離性、耐久性。 | 付款更新要符合交易條件。 |
+| MVCC | Multi-Version Concurrency Control | 多版本並行控制；用資料版本支援並行交易。 | 讀取與寫入的可見性依隔離等級。 |
+| Index | Database index | 索引；加快特定查詢的資料結構。 | 同時增加寫入與儲存成本。 |
+| CDC | Change Data Capture | 變更資料擷取；把來源資料變更傳至下游。 | TiCDC 同步至分析或其他 DB。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+| RAM | Random Access Memory | 隨機存取記憶體；執行中的程式與資料暫存。 | 不足時可能觸發 OOM。 |
+| Failover | Failover | 故障切換；服務從故障節點轉到備援。 | 主 DB 故障後提升合格 standby。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 關聯式交易、WAL、主從與邏輯複寫。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

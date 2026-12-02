@@ -1,5 +1,21 @@
 # MongoDB：Document、索引、Replica Set 與備份
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Replica | Replica | 複本；從其他節點複寫資料。 | 可能有 lag，不能假設立即一致。 |
+| Replica Set | Replica Set | MongoDB 的複寫成員組合。 | 選舉 primary，非資料分片本身。 |
+| Schema | Database schema | 資料庫結構；表、欄位、索引等定義。 | 版本發布需驗證 schema 相容性。 |
+| EXPLAIN | EXPLAIN | 顯示查詢執行計畫的 SQL 指令。 | EXPLAIN ANALYZE 可能真的執行查詢。 |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| Cache | Cache | 快取；保存可快速讀取的資料副本。 | 降低 DB 讀取負擔，需設計失效。 |
+| BSON | Binary JSON | MongoDB 使用的二進位文件表示格式。 | 支援比一般 JSON 更多資料型別。 |
+| Oplog | Operations log | MongoDB Replica Set 的變更操作日誌。 | oplog window 太短可能需 initial sync。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** JSON 類文件型資料、索引與聚合。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

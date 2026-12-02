@@ -1,5 +1,22 @@
 # Apache Doris：FE、BE、OLAP 與日誌
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| FE | Frontend | Apache Doris 中負責元資料、查詢規劃及協調的元件。 | 此處不是一般網站前端。 |
+| BE | Backend | Apache Doris 傳統部署中負責執行及儲存資料的元件。 | 存算分離架構需依版本區分。 |
+| OLAP | Online Analytical Processing | 線上分析處理；偏大量資料掃描與聚合。 | 報表及日誌分析。 |
+| SQL | Structured Query Language | 結構化查詢語言；操作關聯式資料等系統。 | SELECT、INSERT、UPDATE。 |
+| Replication | Replication | 複寫；將資料變更同步至其他節點。 | 非同步可能落後，複寫不等於備份。 |
+| Compaction | Compaction | 整理及合併儲存資料的過程。 | Doris/LSM 類系統降低碎片等成本。 |
+| MPP | Massively Parallel Processing | 大規模平行處理；多節點分工執行查詢。 | Doris 分散式分析。 |
+| Tablet | Tablet | 分散式資料庫的資料分片儲存單位，定義依產品。 | Doris tablet 健康與副本。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** MPP 分析資料庫、資料匯入與 SQL 聚合。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

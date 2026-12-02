@@ -1,5 +1,20 @@
 # TiDB：分散式 SQL、TiKV、PD 與 TiCDC
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| TiKV | TiKV | TiDB 的分散式交易型鍵值儲存元件。 | 以 Region 及 Raft 維護資料。 |
+| PD | Placement Driver | TiDB 叢集中的中繼資料及排程元件。 | 管理 Region 分布等。 |
+| SQL | Structured Query Language | 結構化查詢語言；操作關聯式資料等系統。 | SELECT、INSERT、UPDATE。 |
+| TiCDC | TiDB Change Data Capture | TiDB 的 CDC 元件。 | 觀察 checkpoint 與下游延遲。 |
+| CDC | Change Data Capture | 變更資料擷取；把來源資料變更傳至下游。 | TiCDC 同步至分析或其他 DB。 |
+| Checkpoint | Checkpoint | 檢查點；記錄可恢復或處理進度，依產品而異。 | SQLite WAL checkpoint 與 TiCDC checkpoint 不同。 |
+| Quorum | Quorum | 法定人數；分散式系統做決策所需的足夠投票。 | 三投票成員通常需至少兩票，依協定。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 水平擴展 SQL 與 CDC。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

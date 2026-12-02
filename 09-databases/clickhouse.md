@@ -1,5 +1,18 @@
 # ClickHouse：列式 OLAP、MergeTree 與日誌分析
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| MergeTree | MergeTree | ClickHouse 儲存引擎家族；以資料 part 合併等機制支援分析。 | ORDER BY 決定排序鍵。 |
+| OLAP | Online Analytical Processing | 線上分析處理；偏大量資料掃描與聚合。 | 報表及日誌分析。 |
+| OLTP | Online Transaction Processing | 線上交易處理；偏大量短交易及一致性。 | 訂單、付款。 |
+| Replica | Replica | 複本；從其他節點複寫資料。 | 可能有 lag，不能假設立即一致。 |
+| Keeper | ClickHouse Keeper | ClickHouse 的分散式協調服務。 | 協調複寫及中繼資訊，不是全部表資料。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 高速聚合、欄式資料及資料保留。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？
