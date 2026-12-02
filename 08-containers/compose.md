@@ -1,5 +1,20 @@
 # Docker Compose 多服務環境
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Docker Compose | Docker Compose | 以 YAML 描述單機多容器服務。 | Web、DB 與 network 一起啟動。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| Image | Container image | 容器映像；包含應用與執行環境的封裝模板。 | 用 digest 確認部署版本。 |
+| Digest | Content digest | 內容雜湊；用來辨識特定 artifact 內容。 | sha256 比可變 tag 更適合固定版本。 |
+| Service | Kubernetes Service | 提供穩定的網路存取與後端選取。 | selector 找到相符 Pod。 |
+| PVC | PersistentVolumeClaim | 持久卷申請；工作負載提出的儲存需求。 | 由 StorageClass 或既有 PV 提供。 |
+| readiness | Readiness probe | 就緒探測；判定 Pod 是否應接受一般 Service 流量。 | 啟動完成才進入後端。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 使用 YAML 管理服務、網路、資料卷。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

@@ -1,5 +1,29 @@
 # 基礎架構維運手冊｜事件排查與實作 runbook
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Runbook | Runbook | 操作手冊；記載症狀、步驟、驗收與回復方法。 | 值班人員依手冊處理告警。 |
+| Kernel | Kernel | 作業系統核心；管理 CPU、記憶體、裝置及網路。 | sysctl 調整部分核心參數，需先驗證。 |
+| Pod | Pod | Kubernetes 最小調度單位，可含一個或多個容器。 | 同 Pod 容器共享網路 namespace。 |
+| Control Plane | Control Plane | 控制平面；管理 API、調度及叢集期望狀態。 | API Server、scheduler、controller、etcd。 |
+| Service | Kubernetes Service | 提供穩定的網路存取與後端選取。 | selector 找到相符 Pod。 |
+| CNI | Container Network Interface | 容器網路介面規格；外掛配置 Pod 網路。 | Cilium、Calico 等。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| systemd | systemd | Linux 服務與系統管理元件。 | systemctl 查服務、journalctl 查日誌。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+| Registry | Container registry | 映像倉庫；存放與分發容器 image。 | Harbor、ECR。 |
+| Node | Node | Kubernetes 工作節點或叢集節點。 | 實體機或 VM。 |
+| etcd | etcd | 分散式鍵值資料庫；Kubernetes 常用其保存控制平面狀態。 | etcd 備份不含所有 PV 資料。 |
+| kubelet | kubelet | Kubernetes node agent；確保 Pod 容器按規格執行。 | 節點 NotReady 時檢查 kubelet。 |
+| limits | Resource limits | 資源上限；CPU 與記憶體限制效果不同。 | CPU 可能 throttling、記憶體可能 OOM。 |
+| SAN | Storage Area Network | 儲存區域網路；通常提供區塊儲存。 | iSCSI 或 Fibre Channel LUN。 |
+| cgroup | Control group | Linux 核心管理程序群組資源的機制。 | 容器 CPU、記憶體限制。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 這份手冊涵蓋四種工單：接入結構化日誌、建立裸機 Kubernetes、輪替 TLS 憑證、部署後調整 Linux Kernel。附錄保留原始 HTTP Timing 筆記。
 
 ## 1. Nginx JSON access log 與上游延遲排查

@@ -1,5 +1,18 @@
 # 備份、RTO／RPO 與災難復原
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| RTO | Recovery Time Objective | 復原時間目標；服務允許中斷多久。 | 例如希望 15 分鐘內恢復，並非實測結果。 |
+| RPO | Recovery Point Objective | 復原點目標；可接受回復點與故障時間的差距。 | 5 分鐘 RPO 代表可接受至多約 5 分鐘的資料遺失窗口。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| PV | PersistentVolume | 持久卷；叢集的儲存資源。 | 可對應實體或雲端磁碟。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 ## 備份成功不等於復原成功
 
 備份應涵蓋應用配置、資料庫、VM 或持久化儲存、憑證及必要依賴。Kubernetes YAML 匯出不包含 PV 資料，也不代表完成叢集或應用災難復原。

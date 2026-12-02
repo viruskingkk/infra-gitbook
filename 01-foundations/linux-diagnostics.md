@@ -1,5 +1,24 @@
 # Linux 主機故障排查：從症狀到證據
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| CPU | Central Processing Unit | 中央處理器；執行程式指令。 | 高 CPU 需找出實際程序。 |
+| I/O | Input / Output | 輸入輸出；例如磁碟讀寫及網路傳輸。 | 磁碟延遲可能拖慢 DB。 |
+| OOM | Out of Memory | 記憶體不足；核心或容器限制可能導致程序被終止。 | 查 OOMKilled 與 kernel log。 |
+| inode | Index node | 檔案系統記錄檔案中繼資料的結構。 | 大量小檔案可耗盡 inode，即使仍有磁碟容量。 |
+| Kernel | Kernel | 作業系統核心；管理 CPU、記憶體、裝置及網路。 | sysctl 調整部分核心參數，需先驗證。 |
+| systemd | systemd | Linux 服務與系統管理元件。 | systemctl 查服務、journalctl 查日誌。 |
+| Runbook | Runbook | 操作手冊；記載症狀、步驟、驗收與回復方法。 | 值班人員依手冊處理告警。 |
+| VM | Virtual Machine | 虛擬機；由虛擬化平台提供獨立作業系統環境。 | Proxmox 或 VMware 上的 Linux VM。 |
+| Load average | Load average | Linux 一段時間內 runnable 與部分不可中斷等待工作量的平均。 | 高 load 不一定是 CPU 高。 |
+| cgroup | Control group | Linux 核心管理程序群組資源的機制。 | 容器 CPU、記憶體限制。 |
+| PSI | Pressure Stall Information | Linux 壓力停滯資訊；衡量工作因 CPU、記憶體或 I/O 資源而等待。 | 查看 /proc/pressure。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 ## 我的維運方法
 
 先確認故障範圍，區分應用異常與主機異常，再觀察近期變更。不要一看到 CPU 高就重啟程序，也不要因為 free memory 低就判定記憶體不足。Linux 會利用閒置記憶體做快取，應檢查 available、swap activity 及 OOM 證據。

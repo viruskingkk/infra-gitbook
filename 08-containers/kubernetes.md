@@ -1,5 +1,35 @@
 # Kubernetes 基礎與 kubectl 操作
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Service | Kubernetes Service | 提供穩定的網路存取與後端選取。 | selector 找到相符 Pod。 |
+| Pod | Pod | Kubernetes 最小調度單位，可含一個或多個容器。 | 同 Pod 容器共享網路 namespace。 |
+| Deployment | Deployment | 管理無狀態應用副本及滾動更新的 Kubernetes 資源。 | 兩個 Web Pod。 |
+| EndpointSlice | EndpointSlice | 記錄 Service 後端端點及狀態的 Kubernetes 資源。 | 查服務無後端的原因。 |
+| Probe | Probe | kubelet 對容器執行的健康探測。 | readiness/liveness/startup 用途不同。 |
+| Namespace | Namespace | 叢集內資源的邏輯命名範圍。 | 可搭配 RBAC/Quota 隔離，但非完整硬安全邊界。 |
+| requests | Resource requests | 資源請求；調度與資源配置的重要基礎。 | CPU 100m 代表 0.1 CPU。 |
+| limits | Resource limits | 資源上限；CPU 與記憶體限制效果不同。 | CPU 可能 throttling、記憶體可能 OOM。 |
+| Registry | Container registry | 映像倉庫；存放與分發容器 image。 | Harbor、ECR。 |
+| Node | Node | Kubernetes 工作節點或叢集節點。 | 實體機或 VM。 |
+| kubelet | kubelet | Kubernetes node agent；確保 Pod 容器按規格執行。 | 節點 NotReady 時檢查 kubelet。 |
+| ReplicaSet | ReplicaSet | 確保指定數量 Pod 存在的控制器。 | 通常由 Deployment 管理。 |
+| StatefulSet | StatefulSet | 提供穩定 Pod 識別、順序等能力的控制器。 | 資料庫部署仍需產品自己的複寫。 |
+| ConfigMap | ConfigMap | Kubernetes 非敏感配置資料資源。 | 應用設定檔。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| PDB | Pod Disruption Budget | Pod 自願性中斷預算；限制特定驅逐操作的同時中斷量。 | 維護 drain 時保留可用副本，不防所有故障。 |
+| readiness | Readiness probe | 就緒探測；判定 Pod 是否應接受一般 Service 流量。 | 啟動完成才進入後端。 |
+| liveness | Liveness probe | 存活探測；持續失敗可觸發容器重啟。 | 不要用不穩定外部 DB 當唯一重啟條件。 |
+| startupProbe | Startup probe | 啟動探測；保護慢啟動容器，避免過早執行其他探測。 | 大型服務啟動階段。 |
+| Rollout | Rollout | 部署更新逐步推進的過程。 | kubectl rollout status 檢查進度。 |
+| ImagePullBackOff | ImagePullBackOff | 拉取 image 失敗後的退避重試狀態。 | 檢查 image tag、認證及網路。 |
+| Pending | Pending | Pod 已接受但尚未完成容器設定或調度的階段。 | 查 Events、資源與 PVC。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** Pod、Deployment、Service、ConfigMap、Secret。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？
