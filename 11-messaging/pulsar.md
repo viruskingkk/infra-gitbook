@@ -1,5 +1,20 @@
 # Apache Pulsar：Broker、BookKeeper、Topic 與 Subscription
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Broker | Message broker | 訊息代理；接收、儲存或路由訊息。 | Kafka、RabbitMQ broker。 |
+| Subscription | Subscription | 訂閱；定義消費進度及分配語意，依 MQ 產品。 | Pulsar subscription。 |
+| BookKeeper | Apache BookKeeper | 分散式持久化日誌儲存系統。 | Pulsar 使用 bookie 儲存 ledger。 |
+| Topic | Topic | 主題；依名稱組織訊息或事件。 | orders topic。 |
+| Backlog | Backlog | 積壓；尚待處理的工作或訊息。 | 輸入長期大於處理量時增加。 |
+| Ledger | Ledger | BookKeeper 的追加式紀錄序列。 | Pulsar 持久訊息的底層儲存單位。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 存算分離訊息串流與多租戶。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

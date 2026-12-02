@@ -1,5 +1,22 @@
 # RabbitMQ：Exchange、Queue、Binding 與 ACK
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Queue | Queue | 佇列；待處理訊息的集合，具體語意依產品。 | 工作派送。 |
+| Exchange | Exchange | RabbitMQ 路由元件；依類型及 binding 將訊息送至 queue。 | direct、topic、fanout。 |
+| ACK | Acknowledgement | 確認訊息；表示某階段已收到或處理，依協定。 | Broker ACK 不代表交易成功。 |
+| Binding | Binding | RabbitMQ exchange 與 queue 等目的地的路由關聯。 | 以 routing key 配對。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+| AMQP | Advanced Message Queuing Protocol | 訊息佇列通訊協定家族，版本間不一定相容。 | RabbitMQ 常用 AMQP 0-9-1。 |
+| Publisher Confirm | Publisher confirm | RabbitMQ 對發送者的 broker 確認機制。 | 與 consumer ACK 分開。 |
+| Prefetch | Prefetch | 預取；限制或控制消費者提前取得的訊息量。 | RabbitMQ 以 unacked 量為重要考量。 |
+| Quorum | Quorum | 法定人數；分散式系統做決策所需的足夠投票。 | 三投票成員通常需至少兩票，依協定。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** AMQP 訊息路由與工作佇列。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

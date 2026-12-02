@@ -1,5 +1,16 @@
 # NATS 與 JetStream：輕量 Pub/Sub 及持久訊息
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| JetStream | NATS JetStream | NATS 的持久訊息、重播及消費確認能力。 | 不同於 Core NATS 的基本 pub/sub。 |
+| Pub/Sub | Publish/Subscribe | 發布／訂閱；發送者發布至主題，訂閱者接收。 | NATS subject。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 低延遲訊息、request-reply、stream。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

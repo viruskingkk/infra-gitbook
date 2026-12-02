@@ -1,5 +1,25 @@
 # RocketMQ Production：Broker 複寫、Proxy、Retry 與 DLQ
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Broker | Message broker | 訊息代理；接收、儲存或路由訊息。 | Kafka、RabbitMQ broker。 |
+| DLQ | Dead Letter Queue | 死信佇列；保存符合失敗或路由條件的訊息。 | 供受控調查及重放。 |
+| Retry | Retry | 重試；失敗後再次執行。 | 需要上限、退避及冪等。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Queue | Queue | 佇列；待處理訊息的集合，具體語意依產品。 | 工作派送。 |
+| Topic | Topic | 主題；依名稱組織訊息或事件。 | orders topic。 |
+| Consumer Group | Consumer group | 消費群組；協調一組消費者分擔訊息。 | Kafka group 內分配 partitions。 |
+| Offset | Offset | 訊息位置或消費進度。 | Kafka offset 不等同業務已正確完成。 |
+| Backlog | Backlog | 積壓；尚待處理的工作或訊息。 | 輸入長期大於處理量時增加。 |
+| NameServer | RocketMQ NameServer | RocketMQ 的路由資訊服務。 | 提供 broker/topic 路由。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** RocketMQ 的 HA 與 controller/DLedger 等模式需依所選 release；不能把所有配置混用。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

@@ -1,5 +1,23 @@
 # Apache RocketMQ：NameServer、Broker、Proxy 與 Consumer
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Broker | Message broker | 訊息代理；接收、儲存或路由訊息。 | Kafka、RabbitMQ broker。 |
+| NameServer | RocketMQ NameServer | RocketMQ 的路由資訊服務。 | 提供 broker/topic 路由。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+| Producer | Producer | 生產者；發送訊息的應用。 | 訂單系統發布事件。 |
+| Topic | Topic | 主題；依名稱組織訊息或事件。 | orders topic。 |
+| Lag | Consumer / replication lag | 落後量；已產生資料與處理或複寫進度的差距。 | 可用訊息數、位元組或時間衡量，依產品。 |
+| DLQ | Dead Letter Queue | 死信佇列；保存符合失敗或路由條件的訊息。 | 供受控調查及重放。 |
+| Retry | Retry | 重試；失敗後再次執行。 | 需要上限、退避及冪等。 |
+| HA | High Availability | 高可用；藉由冗餘與切換減少單點故障。 | 兩台跨故障域的服務節點，不等於備份。 |
+| Failover | Failover | 故障切換；服務從故障節點轉到備援。 | 主 DB 故障後提升合格 standby。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 分散式訊息傳遞、順序與重試。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

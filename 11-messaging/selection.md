@@ -1,5 +1,22 @@
 # MQ 選型：Queue、Topic、Event Streaming
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Queue | Queue | 佇列；待處理訊息的集合，具體語意依產品。 | 工作派送。 |
+| MQ | Message Queue | 訊息佇列；透過訊息解耦發送與處理。 | 訂單通知交給背景 worker。 |
+| Topic | Topic | 主題；依名稱組織訊息或事件。 | orders topic。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+| Broker | Message broker | 訊息代理；接收、儲存或路由訊息。 | Kafka、RabbitMQ broker。 |
+| Producer | Producer | 生產者；發送訊息的應用。 | 訂單系統發布事件。 |
+| Lag | Consumer / replication lag | 落後量；已產生資料與處理或複寫進度的差距。 | 可用訊息數、位元組或時間衡量，依產品。 |
+| Backlog | Backlog | 積壓；尚待處理的工作或訊息。 | 輸入長期大於處理量時增加。 |
+| DLQ | Dead Letter Queue | 死信佇列；保存符合失敗或路由條件的訊息。 | 供受控調查及重放。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 非同步、解耦、重試與背壓。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

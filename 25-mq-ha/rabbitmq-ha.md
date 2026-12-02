@@ -1,5 +1,23 @@
 # RabbitMQ Production：Quorum Queue、Confirm、Prefetch 與 DLQ
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Queue | Queue | 佇列；待處理訊息的集合，具體語意依產品。 | 工作派送。 |
+| Quorum | Quorum | 法定人數；分散式系統做決策所需的足夠投票。 | 三投票成員通常需至少兩票，依協定。 |
+| DLQ | Dead Letter Queue | 死信佇列；保存符合失敗或路由條件的訊息。 | 供受控調查及重放。 |
+| Prefetch | Prefetch | 預取；限制或控制消費者提前取得的訊息量。 | RabbitMQ 以 unacked 量為重要考量。 |
+| ACK | Acknowledgement | 確認訊息；表示某階段已收到或處理，依協定。 | Broker ACK 不代表交易成功。 |
+| Consumer | Consumer | 消費者；接收並處理訊息的應用。 | 通知 worker。 |
+| Broker | Message broker | 訊息代理；接收、儲存或路由訊息。 | Kafka、RabbitMQ broker。 |
+| Publisher Confirm | Publisher confirm | RabbitMQ 對發送者的 broker 確認機制。 | 與 consumer ACK 分開。 |
+| Retry | Retry | 重試；失敗後再次執行。 | 需要上限、退避及冪等。 |
+| DR | Disaster Recovery | 災難復原；重大故障後恢復資料與服務的計畫。 | 異地還原與業務驗證。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** Quorum Queue 使用複製協定提供耐久性，與傳統 classic queue 功能有差異。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。
