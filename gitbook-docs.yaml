@@ -4,6 +4,7 @@ site:
   structure:
     - type: space
       key: infrastructure-engineering
+      default: true
       title: Infrastructure Engineering Handbook
       path: infrastructure-engineering
       content:
