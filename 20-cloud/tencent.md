@@ -59,3 +59,54 @@ TKE 依支援模式配置 Kubernetes RBAC、CAM role、CNI、CBS/CSI、CLB、CLS
 - [Linux 故障排查](../01-foundations/linux-diagnostics.md)
 - [事件應變](../04-reliability/incident-response.md)
 - [備份與 DR](../04-reliability/backup-dr.md)
+
+## 7. 從零建立企業私有網路及服務
+
+本節是 Console 建置與驗收順序，不是無條件執行的自動部署腳本。雲端資源可能收費；先核對帳戶、區域、配額、價格與核准範圍。
+
+架構順序：CAM → VPC/subnet → CVM/TKE → CLB/TencentDB/COS。
+
+1. VPC 規劃 subnet/AZ、route、SG、NAT/EIP；CLB public/internal 按流向及 backend health 配置。
+2. CVM 使用支援 image、CBS、CAM role 與私有管理通道；TKE 設 cluster networking、node pool、RBAC 與 CSI。
+3. TencentDB 及 COS 選擇私網存取、備份、加密、最小權限及保留；CLS/Cloud Monitor 驗證可觀測性。
+
+### 唯讀資源清冊與網路檢查
+
+```bash
+tccli vpc DescribeVpcs --region ap-guangzhou
+tccli vpc DescribeSubnets --region ap-guangzhou
+tccli cvm DescribeInstances --region ap-guangzhou
+# Direct Connect Console：Connection / Dedicated Tunnel / Gateway / CCN
+```
+
+CLI 需官方安裝、登入與適當 read-only 權限；LAB 名稱需替換。未執行建立或刪除雲資源。
+
+## 8. Direct Connect：地端 IDC 專線接入
+
+```mermaid
+flowchart LR
+  A["IDC private LAN"] --> B["Firewall / CE router"]
+  B --> C["Carrier circuit A / B"]
+  C --> D["Direct Connect edge"]
+  D --> E["Cloud routing gateway / hub"]
+  E --> F["Private VPC / VNet"]
+  B -.-> V["Independent VPN"]
+  V -.-> E
+```
+
+1. 向支援接入商申請 Direct Connect connection，完成電路與接入端交付。
+2. 建立 Dedicated Tunnel 並關聯 Direct Connect Gateway（VPC 或 CCN-based 依架構）；配置 VLAN、互聯 IP、BGP routing/ASN。
+3. 對 CCN 拓撲核對 VPC attachment、IDC prefix publication 及 CCN route table；依 gateway 類型、建立時間與模式確認路由行為。
+4. 規劃第二獨立 connection/tunnel 及支援的 VPN/CCN 備援，驗證雙向選路、頻寬及 failover。
+
+### 驗收與故障排查
+
+專線 tunnel up 但 VPC 無 IDC route：查 BGP 學習、gateway prefix publication、CCN route enablement、VPC route 與 SG；不可直接套用不同年代的 gateway 行為。
+
+先比對 route received/advertised、實際 forwarding table、回程、DNS、TCP 與 TLS，再執行業務 smoke test。專線未必加密，必要時採 TLS 或產品支援的 IPsec/MACsec。記錄電路 ID、主備路由、吞吐及 failover 實測時間（內部資料不要公開）。
+
+- [完整混合雲專線與 BGP 實戰手冊](hybrid-network.md)
+- [官方專線設定文件](https://www-sg.tencentcloud.com/document/product/216/7557)
+- [多雲選型、IPAM 與成本](multi-cloud.md)
+
+**驗證狀態：** 官方文件與參考步驟已整理，未在本次工作實際開通電路或建立雲端服務。

@@ -59,3 +59,55 @@ kubectl get nodes -o wide
 - [Linux 故障排查](../01-foundations/linux-diagnostics.md)
 - [事件應變](../04-reliability/incident-response.md)
 - [備份與 DR](../04-reliability/backup-dr.md)
+
+## 7. 從零建立企業私有網路及服務
+
+本節是 Console 建置與驗收順序，不是無條件執行的自動部署腳本。雲端資源可能收費；先核對帳戶、區域、配額、價格與核准範圍。
+
+架構順序：IAM / Project → VPC → ECS/CCE → ELB/RDS/OBS。
+
+1. 確認 project/region、VPC CIDR、subnet、route、SG 與 NAT/EIP；以 ELB 區分 public/private 入口。
+2. ECS 配 EVS 加密與私有管理；CCE 規劃 node pool、CNI/CSI、容器網段、RBAC 與 workload credentials（依支援版本）。
+3. OBS 使用私有 bucket、最小 IAM、版本及 lifecycle；RDS 私網備份與 Cloud Eye/LTS 監控。
+
+### 唯讀資源清冊與網路檢查
+
+```bash
+# Huawei Console / API Explorer：先確認 region、project 與權限
+# 讀取 VPC、subnet、route、Direct Connect connection、VIF
+# 讀取 Enterprise Router attachment 及 route table
+kubectl config current-context
+kubectl get nodes -o wide
+```
+
+CLI 需官方安裝、登入與適當 read-only 權限；LAB 名稱需替換。未執行建立或刪除雲資源。
+
+## 8. Direct Connect：地端 IDC 專線接入
+
+```mermaid
+flowchart LR
+  A["IDC private LAN"] --> B["Firewall / CE router"]
+  B --> C["Carrier circuit A / B"]
+  C --> D["Direct Connect edge"]
+  D --> E["Cloud routing gateway / hub"]
+  E --> F["Private VPC / VNet"]
+  B -.-> V["Independent VPN"]
+  V -.-> E
+```
+
+1. 完成 Direct Connect connection 後，建立 Virtual Gateway 與 Virtual Interface，設定點對點 IP、VLAN、BGP ASN（以產品顯示為準）及路由模式。
+2. 單 VPC 與多 VPC 的接入模式不同；若用 Enterprise Router，建立支援的 Virtual Gateway attachment 及 VPC attachment，核對 association/propagation。Global DC Gateway 模式需另依官方文件。
+3. 設定 IDC 回程 prefix、VPC route、SG/ACL；測試 BGP、私網 DNS 與實際 app。
+4. 雙 Direct Connect 或 VPN 備援需依 ER/gateway 支援拓撲，確認 route policy、ECMP 或主備、頻寬及回切。
+
+### 驗收與故障排查
+
+VIF Established 但跨 VPC 失敗：查 ER route table attachment propagation、VPC 回程 route、virtual interface remote subnet/BGP、SG。
+
+先比對 route received/advertised、實際 forwarding table、回程、DNS、TCP 與 TLS，再執行業務 smoke test。專線未必加密，必要時採 TLS 或產品支援的 IPsec/MACsec。記錄電路 ID、主備路由、吞吐及 failover 實測時間（內部資料不要公開）。
+
+- [完整混合雲專線與 BGP 實戰手冊](hybrid-network.md)
+- [官方專線設定文件](https://support.huaweicloud.com/intl/en-us/bestpractice-er/er_03_0019.html)
+- [多雲選型、IPAM 與成本](multi-cloud.md)
+
+**驗證狀態：** 官方文件與參考步驟已整理，未在本次工作實際開通電路或建立雲端服務。

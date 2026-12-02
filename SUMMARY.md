@@ -158,6 +158,7 @@
 ## 20｜六大公有雲與混合雲
 
 * [六大公有雲選型與共用架構](20-cloud/multi-cloud.md)
+* [混合雲內網架構：地端 IDC、專線與六大公有雲](20-cloud/hybrid-network.md)
 * [AWS：EC2、VPC、EKS、S3 與 IAM](20-cloud/aws.md)
 * [GCP：Compute Engine、GKE、Cloud Storage 與 IAM](20-cloud/gcp.md)
 * [Azure：VM、VNet、AKS、Blob 與 Entra ID](20-cloud/azure.md)

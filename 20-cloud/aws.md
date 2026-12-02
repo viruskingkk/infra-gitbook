@@ -60,3 +60,58 @@ EKS 排障先比對控制平面權限、node role、CNI IP、CoreDNS、CSI、LB 
 - [Linux 故障排查](../01-foundations/linux-diagnostics.md)
 - [事件應變](../04-reliability/incident-response.md)
 - [備份與 DR](../04-reliability/backup-dr.md)
+
+## 7. 從零建立企業私有網路及服務
+
+本節是 Console 建置與驗收順序，不是無條件執行的自動部署腳本。雲端資源可能收費；先核對帳戶、區域、配額、價格與核准範圍。
+
+架構順序：IAM Identity Center → SSO profile → VPC → Subnets/route tables → EC2/EKS → ALB/RDS。
+
+1. 建立 VPC（例如 10.10.0.0/16）及兩個 AZ 的公開入口、私有應用、資料庫 subnet。公開 route 指向 IGW；私有 app 依需求使用 NAT/VPC endpoint；DB 不配置不必要的 Internet default route。
+2. EC2 選擇已核准 AMI、instance type、EBS 加密與 instance role；優先使用 Systems Manager 或私有管理通道，避免公開 SSH。ALB 的 target SG 僅接受指定 LB SG。
+3. EKS 建立控制平面、node group、CNI/CSI/CoreDNS 與 private endpoint 存取；應用使用 Pod Identity 或 IRSA（依支援方式），不要用 node role 共用全部權限。
+4. RDS 選擇私有 DB subnet group、加密、backup window、Multi-AZ 選項；S3 使用 Block Public Access、bucket policy、版本與 lifecycle。
+
+### 唯讀資源清冊與網路檢查
+
+```bash
+aws ec2 describe-vpcs --region ap-southeast-1
+aws ec2 describe-subnets --region ap-southeast-1
+aws ec2 describe-route-tables --region ap-southeast-1
+aws elbv2 describe-load-balancers --region ap-southeast-1
+aws directconnect describe-connections --region ap-southeast-1
+aws directconnect describe-virtual-interfaces --region ap-southeast-1
+aws ec2 describe-transit-gateway-attachments --region ap-southeast-1
+```
+
+CLI 需官方安裝、登入與適當 read-only 權限；LAB 名稱需替換。未執行建立或刪除雲資源。
+
+## 8. Direct Connect：地端 IDC 專線接入
+
+```mermaid
+flowchart LR
+  A["IDC private LAN"] --> B["Firewall / CE router"]
+  B --> C["Carrier circuit A / B"]
+  C --> D["Direct Connect edge"]
+  D --> E["Cloud routing gateway / hub"]
+  E --> F["Private VPC / VNet"]
+  B -.-> V["Independent VPN"]
+  V -.-> E
+```
+
+1. 與電信商或 DX partner 訂 Dedicated/Hosted connection，確認接入 location、頻寬及交接文件，完成 physical connection 驗收。
+2. 單一 VPC 可評估 Private VIF 接 VGW 或 DX Gateway；多 VPC hub 使用 Transit VIF → DX Gateway → Transit Gateway，核對支援關聯及 allowed prefixes。Public VIF 用於 AWS public service prefix，不等同 VPC 私有接入。
+3. 建立 VIF 的 VLAN、雙端 BGP IP、ASN 與認證，依下載的路由器配置與企業標準設定 CE。確認 BGP、TGW attachment、association/propagation 與各 VPC route table 回程。
+4. 第二條獨立 DX 或 Site-to-Site VPN 備援；檢查 route priority、prefix 長度及雙向流量。Private IP VPN over DX transit VIF 是加密方案，與獨立 Internet VPN 備援不同。
+
+### 驗收與故障排查
+
+Direct Connect BGP up 但 app 不通：先查 DX Gateway allowed prefixes、TGW route table、VPC subnet return route、SG/NACL、CE prefix filter。EKS 額外查 Pod SNAT 與 VPC CNI IP 用量。
+
+先比對 route received/advertised、實際 forwarding table、回程、DNS、TCP 與 TLS，再執行業務 smoke test。專線未必加密，必要時採 TLS 或產品支援的 IPsec/MACsec。記錄電路 ID、主備路由、吞吐及 failover 實測時間（內部資料不要公開）。
+
+- [完整混合雲專線與 BGP 實戰手冊](hybrid-network.md)
+- [官方專線設定文件](https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html)
+- [多雲選型、IPAM 與成本](multi-cloud.md)
+
+**驗證狀態：** 官方文件與參考步驟已整理，未在本次工作實際開通電路或建立雲端服務。

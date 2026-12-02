@@ -59,3 +59,54 @@ ACK 依實際模式管理 node pool、Terway/其他支援網路、CSI、SLB 與 
 - [Linux 故障排查](../01-foundations/linux-diagnostics.md)
 - [事件應變](../04-reliability/incident-response.md)
 - [備份與 DR](../04-reliability/backup-dr.md)
+
+## 7. 從零建立企業私有網路及服務
+
+本節是 Console 建置與驗收順序，不是無條件執行的自動部署腳本。雲端資源可能收費；先核對帳戶、區域、配額、價格與核准範圍。
+
+架構順序：RAM → VPC/vSwitch → ECS/ACK → ALB/RDS/OSS。
+
+1. 建立 VPC 與跨 zone vSwitch，依 workload 分 app/data/management；確認 route table、security group、EIP、Internet NAT/SNAT。
+2. ECS 選 image、系統碟/資料碟及 RAM role；透過核准堡壘機/管理通道存取，ALB/SLB 依 listener 與 backend health 選擇。
+3. ACK 依版本選 node pool、Terway/支援 CNI、Pod IP、CSI、private API 及工作負載身分；分開 RAM 與 Kubernetes RBAC。
+4. RDS、OSS 設私網、備份、加密、ACL/policy、lifecycle，SLS/CloudMonitor 收集服務與告警。
+
+### 唯讀資源清冊與網路檢查
+
+```bash
+aliyun vpc DescribeVpcs --RegionId cn-hangzhou --region cn-hangzhou
+aliyun vpc DescribeVSwitches --RegionId cn-hangzhou --region cn-hangzhou
+# Express Connect Console：Physical Connection、VBR、BGP、CEN route table
+```
+
+CLI 需官方安裝、登入與適當 read-only 權限；LAB 名稱需替換。未執行建立或刪除雲資源。
+
+## 8. Express Connect：地端 IDC 專線接入
+
+```mermaid
+flowchart LR
+  A["IDC private LAN"] --> B["Firewall / CE router"]
+  B --> C["Carrier circuit A / B"]
+  C --> D["Express Connect edge"]
+  D --> E["Cloud routing gateway / hub"]
+  E --> F["Private VPC / VNet"]
+  B -.-> V["Independent VPN"]
+  V -.-> E
+```
+
+1. 與接入商完成 Express Connect physical connection，建立對應 VBR、VLAN、雙端互聯 IP；核對接入站點及 region。
+2. 在 VBR 設定 BGP group/peer、ASN 與核准路由；地端 CE 使用相符配置，確認鄰居及 prefix。
+3. 以支援的 CEN Transit Router/VBR attachment 或其他官方拓撲接入 VPC，核對 route learning/advertisement、VPC return route 與跨網段防火牆。
+4. 冗餘 physical connection/VBR 及 VPN Gateway 規劃需確認各區域支援；特別注意 BGP 與 CEN 路由重新廣告形成迴圈。
+
+### 驗收與故障排查
+
+VBR BGP 已學到 IDC 路由但 ECS 不通：查 CEN transit router association、route propagation、VBR route、VPC 路由表及 SG；確認沒有相同 CIDR。
+
+先比對 route received/advertised、實際 forwarding table、回程、DNS、TCP 與 TLS，再執行業務 smoke test。專線未必加密，必要時採 TLS 或產品支援的 IPsec/MACsec。記錄電路 ID、主備路由、吞吐及 failover 實測時間（內部資料不要公開）。
+
+- [完整混合雲專線與 BGP 實戰手冊](hybrid-network.md)
+- [官方專線設定文件](https://www.alibabacloud.com/help/en/express-connect/user-guide/configure-and-manage-bgp)
+- [多雲選型、IPAM 與成本](multi-cloud.md)
+
+**驗證狀態：** 官方文件與參考步驟已整理，未在本次工作實際開通電路或建立雲端服務。

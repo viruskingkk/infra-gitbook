@@ -530,3 +530,11 @@ kubectl -n handbook-lab logs deployment/demo-web --tail=50
 - Terraform：[cidrsubnet 函式](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet)。
 
 **結語：** 多雲能力不等於操作六套 Console，而是能將業務需求轉成可驗證的網路、身分、交付、可靠性與成本設計，知道何時共用標準、何時尊重供應商差異。
+
+## 16. 混合雲與地端專線：完整實戰篇
+
+混合雲不只是 VPN 連線，還包括電信商專線、機房 cross-connect、CE/PE、VLAN、BGP、私有 DNS、雙向路由及應用驗收。正式環境優先評估雙獨立專線與獨立 VPN 備援，是否採用須依業務 SLA、成本及區域支援決定。
+
+![混合雲雙專線與 VPN 備援](assets/hybrid-network.svg)
+
+[深入閱讀：混合雲內網、地端拉專線、BGP 與雙線備援](hybrid-network.md)。

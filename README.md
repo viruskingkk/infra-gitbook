@@ -16,7 +16,7 @@ flowchart LR
 
 ```
 
-目前收錄 **142 篇技術文章與 Lab**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
+目前收錄 **143 篇技術文章與 Lab**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
 
 | 我想學習 | 從這裡開始 |
 | --- | --- |
@@ -29,7 +29,7 @@ flowchart LR
 | Proxy / LB | [Nginx](14-network/nginx.md)、[HAProxy](14-network/haproxy.md)、[AWS ELB](14-network/aws-elb.md) |
 | CI/CD / GitOps / IaC | [Git](15-git-ci/git.md)、[Argo CD](16-gitops-iac/argocd.md)、[實作 Lab](19-labs/ci-iac.md) |
 | 安全與治理 | [IAM](17-security/iam.md)、[資安事故](17-security/incident-security.md) |
-| 六大雲端與混合雲 | [多雲選型](20-cloud/multi-cloud.md)、[FinOps](20-cloud/finops.md) |
+| 六大雲端與混合雲 | [多雲選型](20-cloud/multi-cloud.md)、[混合雲專線](20-cloud/hybrid-network.md)、[FinOps](20-cloud/finops.md) |
 | Windows Server 與企業 IT | [Windows 維運](21-windows/windows-basics.md)、[AD / DNS / GPO](21-windows/ad-dns.md) |
 | Shell / PowerShell / Python | [Bash](22-scripting/bash.md)、[PowerShell](22-scripting/powershell.md)、[Python](22-scripting/python.md) |
 | 網路設備與機房治理 | [設備配置管理](23-network-ops/network-device-management.md)、[機房與 Storage](23-network-ops/datacenter-storage.md) |

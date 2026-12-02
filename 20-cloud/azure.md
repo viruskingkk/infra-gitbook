@@ -60,3 +60,57 @@ az aks list -o table
 - [Linux 故障排查](../01-foundations/linux-diagnostics.md)
 - [事件應變](../04-reliability/incident-response.md)
 - [備份與 DR](../04-reliability/backup-dr.md)
+
+## 7. 從零建立企業私有網路及服務
+
+本節是 Console 建置與驗收順序，不是無條件執行的自動部署腳本。雲端資源可能收費；先核對帳戶、區域、配額、價格與核准範圍。
+
+架構順序：Entra ID → Subscription / Resource Group → Hub VNet → Spoke → VM/AKS。
+
+1. 規劃 hub/spoke VNet 與 GatewaySubnet（大小依 gateway SKU 官方要求）；VNet peering 不具任意 transit routing，gateway transit/remote gateway 與 UDR 需依架構配置。
+2. VM 建立 NIC、NSG、managed disk、managed identity，管理採 Bastion 或受控私網；Azure Load Balancer 為 L4，Application Gateway 提供 L7。
+3. AKS 選擇 Azure CNI 模式與 IP 計畫，配置 private cluster、managed identity/workload identity、ACR 授權；Private Endpoint 需相符 private DNS。
+4. Azure Database、Blob 等服務使用受支援私網 endpoint、備份、加密、RBAC 與 Azure Monitor；關閉不需要的 public network access。
+
+### 唯讀資源清冊與網路檢查
+
+```bash
+az account show -o table
+az network vnet list -o table
+az network express-route list -o table
+az network vnet-gateway list -o table
+# 替換資源群組及 circuit
+az network express-route peering list -g LAB_RG --circuit-name LAB_CIRCUIT -o table
+```
+
+CLI 需官方安裝、登入與適當 read-only 權限；LAB 名稱需替換。未執行建立或刪除雲資源。
+
+## 8. ExpressRoute：地端 IDC 專線接入
+
+```mermaid
+flowchart LR
+  A["IDC private LAN"] --> B["Firewall / CE router"]
+  B --> C["Carrier circuit A / B"]
+  C --> D["ExpressRoute edge"]
+  D --> E["Cloud routing gateway / hub"]
+  E --> F["Private VPC / VNet"]
+  B -.-> V["Independent VPN"]
+  V -.-> E
+```
+
+1. 建立 ExpressRoute circuit，與 connectivity provider 交換 service key 完成 provisioning；核對 peering location、SKU、頻寬與 provider status。
+2. 設定 Azure private peering 的 VLAN、primary/secondary peer subnet 與 ASN；兩條 BGP session 依 provider 責任配置。Microsoft peering 與 private peering 的目的不同。
+3. 建立 ExpressRoute virtual network gateway（或相容 Virtual WAN 方案），將 circuit 與 VNet 連接；核對 gateway、spoke peering、UDR、NSG 與 private DNS resolver。
+4. 支援情況下建立 S2S VPN coexistence。相同 prefix 的 ExpressRoute 通常優先，但最長 prefix match 仍需檢查；單一 circuit 內冗餘不等同兩個獨立接入城市。
+
+### 驗收與故障排查
+
+ExpressRoute 正常但 private endpoint 無法解析：查 DNS Private Resolver、zone link、條件轉送及 endpoint IP；路由問題查 effective routes、gateway route propagation 與 NVA 回程。
+
+先比對 route received/advertised、實際 forwarding table、回程、DNS、TCP 與 TLS，再執行業務 smoke test。專線未必加密，必要時採 TLS 或產品支援的 IPsec/MACsec。記錄電路 ID、主備路由、吞吐及 failover 實測時間（內部資料不要公開）。
+
+- [完整混合雲專線與 BGP 實戰手冊](hybrid-network.md)
+- [官方專線設定文件](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-private-peering-connectivity)
+- [多雲選型、IPAM 與成本](multi-cloud.md)
+
+**驗證狀態：** 官方文件與參考步驟已整理，未在本次工作實際開通電路或建立雲端服務。
