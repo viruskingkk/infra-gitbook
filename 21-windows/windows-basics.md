@@ -1,5 +1,18 @@
 # Windows Server：角色、服務、事件及更新
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Event Log | Windows Event Log | Windows 事件紀錄系統。 | 查看 System、Application、Security。 |
+| Windows Service | Windows service | 由服務控制管理員管理的背景程式。 | Get-Service 查詢運行狀態。 |
+| NTFS | New Technology File System | Windows 常見檔案系統，支援 ACL 等功能。 | 管理檔案權限。 |
+| ACL | Access Control List | 存取控制清單。 | 控制使用者或群組對檔案的權限。 |
+| NTP | Network Time Protocol | 網路時間協定。 | 維持主機時間一致，避免認證與日誌問題。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** Windows Server 維運以角色、服務、事件、資源、帳號與更新為核心。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

@@ -1,5 +1,24 @@
 # 訊息可靠性：At-least-once、冪等、Outbox 與 DLQ
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| At-most-once | At-most-once delivery | 至多一次傳遞；可能未收到，不會按該保證重複傳遞。 | 可接受遺失的特定場景。 |
+| Idempotency | Idempotency | 冪等性；重複處理相同請求或事件不造成額外不當效果。 | 依事件 ID 防止重複扣款。 |
+| DLQ | Dead Letter Queue | 死信佇列；保存符合失敗或路由條件的訊息。 | 供受控調查及重放。 |
+| Outbox | Transactional Outbox | 交易寄件匣模式；業務資料及待發事件一起提交，再轉送。 | relay 仍可能重複發布。 |
+| At-least-once | At-least-once delivery | 至少一次傳遞；可能重複，需消費端冪等。 | 避免重複執行交易。 |
+| ACK | Acknowledgement | 確認訊息；表示某階段已收到或處理，依協定。 | Broker ACK 不代表交易成功。 |
+| Retry | Retry | 重試；失敗後再次執行。 | 需要上限、退避及冪等。 |
+| Exactly-once | Exactly-once semantics | 恰好一次語意；必須明確界定所保證的系統範圍。 | broker 保證不必然涵蓋外部 DB。 |
+| Commit | Commit | 版本控制中的變更快照紀錄。 | 可追蹤某次配置更新。 |
+| API | Application Programming Interface | 應用程式介面；定義系統間的呼叫方式。 | CLI 或自動化呼叫雲端 API。 |
+| Broker | Message broker | 訊息代理；接收、儲存或路由訊息。 | Kafka、RabbitMQ broker。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 端到端業務成功不是 broker 的一個 ACK 可以保證。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

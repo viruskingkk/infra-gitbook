@@ -1,5 +1,19 @@
 # IIS：網站、Application Pool、TLS 與排障
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Application Pool | Application pool | IIS 應用程式集區；隔離與管理網站工作程序。 | 單一集區可有自己的身分及回收設定。 |
+| Binding | IIS site binding | 網站的協定、IP、port 與主機名稱綁定。 | HTTPS 另需相符憑證。 |
+| HTTP | Hypertext Transfer Protocol | Web 請求與回應協定。 | 檢查 HTTP 狀態碼與 IIS log。 |
+| IIS | Internet Information Services | Microsoft Web 伺服器。 | 網站 binding 與 application pool。 |
+| Role | Role | 依語境為 Ansible 任務組織單位或權限角色。 | Ansible role 重用配置，IAM role 控制存取。 |
+| Queue | Queue | 佇列；待處理訊息的集合，具體語意依產品。 | 工作派送。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** IIS 將 HTTP request 路由到站點與應用程式集區。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

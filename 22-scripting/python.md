@@ -1,5 +1,19 @@
 # Python：API、JSON、Timeout 與維運工具
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Python | Python | 通用程式語言；常用於自動化與資料處理。 | 呼叫 API 並解析回應。 |
+| Exception | Exception | 執行時例外。 | try/except 處理錯誤。 |
+| Timeout | Timeout | 操作等待超過預設時間的限制。 | HTTP 請求設 timeout。 |
+| venv | Virtual environment | Python 隔離套件安裝環境。 | 避免不同專案依賴互相干擾。 |
+| API | Application Programming Interface | 應用程式介面；定義系統間的呼叫方式。 | CLI 或自動化呼叫雲端 API。 |
+| JSON | JavaScript Object Notation | 常用結構化資料交換格式。 | API response。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** Python 適合跨平台自動化、API 查詢、資料轉換及報告。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

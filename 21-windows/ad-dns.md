@@ -1,5 +1,23 @@
 # Active Directory、DNS、GPO 與企業身分
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| DNS | Domain Name System | 網域名稱系統；提供名稱與紀錄解析。 | AD 使用 SRV 等紀錄尋找網域控制站。 |
+| DC | Domain Controller | 網域控制站；提供 AD 網域服務與驗證。 | 用戶端需正確 DNS 與時間。 |
+| SRV | Service record | DNS 服務定位紀錄。 | AD 客戶端尋找 LDAP 或 Kerberos 服務。 |
+| GPO | Group Policy Object | 群組原則物件；管理網域電腦及使用者設定。 | 套用公司安全基線。 |
+| AD | Active Directory | Microsoft 目錄服務家族；本文多指 AD DS 地端網域服務。 | 網域帳號、電腦及群組。 |
+| AD DS | Active Directory Domain Services | Active Directory 網域服務。 | Domain Controller 提供網域認證及目錄。 |
+| OU | Organizational Unit | 組織單位；AD 目錄內的管理分組。 | 委派管理及 GPO，不是獨立安全邊界。 |
+| Kerberos | Kerberos | 使用票證的網路認證協定。 | AD 網域認證需正確 DNS/時間。 |
+| NTP | Network Time Protocol | 網路時間協定。 | 維持主機時間一致，避免認證與日誌問題。 |
+| LDAP | Lightweight Directory Access Protocol | 輕量目錄存取協定。 | 查詢目錄中的使用者與群組。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** AD DS 提供網域目錄、認證及群組管理，與 Entra ID 雲端身分服務不同。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

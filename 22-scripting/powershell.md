@@ -1,5 +1,19 @@
 # PowerShell：物件 Pipeline、錯誤控制與主機清冊
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| PowerShell | PowerShell | 以物件為核心的命令列及腳本環境。 | 管理 Windows 及跨平台系統。 |
+| Cmdlet | Command-let | PowerShell 的指令單位。 | Get-Service。 |
+| Pipeline | Object pipeline | PowerShell 將物件傳給下一個命令。 | Where-Object、Select-Object。 |
+| Exception | Exception | 執行時的例外狀況。 | try/catch 處理終止錯誤。 |
+| Inventory | Ansible inventory | 清冊；定義受管主機與分組。 | 按環境及故障域分批。 |
+| JSON | JavaScript Object Notation | 常用結構化資料交換格式。 | API response。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** PowerShell 在 pipeline 傳遞物件而非純文字，適合 Windows 系統管理。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。

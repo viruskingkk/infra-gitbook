@@ -1,5 +1,19 @@
 # Windows 遠端管理：RDP、WinRM、WorkSpaces 與備份
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| WSMan | Web Services for Management | Web Services 管理通訊規格；WinRM 使用的協定之一。 | PowerShell Remoting 可透過 WSMan 執行。 |
+| Firewall | Firewall | 防火牆；依規則控制網路流量。 | 僅允許管理網段連線。 |
+| RDP | Remote Desktop Protocol | 遠端桌面協定。 | 透過受控私網管理 Windows。 |
+| WinRM | Windows Remote Management | Windows 遠端管理服務。 | PowerShell Remoting 常用 WSMan/WinRM。 |
+| MFA | Multi-Factor Authentication | 多因素驗證。 | 密碼加安全金鑰或其他獨立因素。 |
+| Kerberos | Kerberos | 使用票證的網路認證協定。 | AD 網域認證需正確 DNS/時間。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 遠端管理的主要目標是可控、可稽核及可復原，不是將 RDP/WinRM 直接公開。
 
 **適用範圍：** 公開通用技術教學；進階拓撲與配置為參考設計，不是特定企業正式環境紀錄。所有命令先在獲准的隔離 Lab 驗證。
