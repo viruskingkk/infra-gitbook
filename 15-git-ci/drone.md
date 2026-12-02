@@ -1,5 +1,24 @@
 # Drone CI：Pipeline、Runner 與 Git 整合
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Runner | Runner | 執行 CI jobs 的程式或執行環境。 | GitLab Runner、GitHub Actions runner。 |
+| Pipeline | Pipeline | 工作流水線；依條件執行一系列任務。 | GitLab validate→deploy。 |
+| Git | Git | 分散式版本控制系統。 | 保存程式及配置變更歷史。 |
+| CI | Continuous Integration | 持續整合；頻繁整合及自動驗證變更。 | lint、test、build。 |
+| Webhook | Webhook | 事件發生時由服務主動呼叫指定 HTTP endpoint。 | Git push 觸發 CI。 |
+| Repo | Repository | 儲存庫；保存版本化檔案與歷史。 | GitHub repo。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| IaC | Infrastructure as Code | 基礎架構即程式碼；以可版本化配置管理基礎設施。 | Terraform module、Ansible playbook。 |
+| OAuth | OAuth 2.0 | 授權框架；讓應用取得受限資源存取權。 | 本身不是完整身分驗證協定。 |
+| Service | Kubernetes Service | 提供穩定的網路存取與後端選取。 | selector 找到相符 Pod。 |
+| Namespace | Namespace | 叢集內資源的邏輯命名範圍。 | 可搭配 RBAC/Quota 隔離，但非完整硬安全邊界。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 容器式 CI job 與 webhook。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

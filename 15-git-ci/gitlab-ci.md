@@ -1,5 +1,23 @@
 # GitLab CI：Stages、Rules、Runner 與部署
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Runner | Runner | 執行 CI jobs 的程式或執行環境。 | GitLab Runner、GitHub Actions runner。 |
+| CI | Continuous Integration | 持續整合；頻繁整合及自動驗證變更。 | lint、test、build。 |
+| Repo | Repository | 儲存庫；保存版本化檔案與歷史。 | GitHub repo。 |
+| Commit | Commit | 版本控制中的變更快照紀錄。 | 可追蹤某次配置更新。 |
+| Branch | Branch | 分支；指向一條開發歷史的可移動參照。 | feature branch。 |
+| Artifact | Artifact | 工作產出；可保存的建置或測試結果。 | image、報告或二進位檔案。 |
+| IaC | Infrastructure as Code | 基礎架構即程式碼；以可版本化配置管理基礎設施。 | Terraform module、Ansible playbook。 |
+| Stage | Staging | 預備或整合驗證環境；定義依組織。 | 驗證 artifact 與設定。 |
+| Namespace | Namespace | 叢集內資源的邏輯命名範圍。 | 可搭配 RBAC/Quota 隔離，但非完整硬安全邊界。 |
+| ServiceAccount | ServiceAccount | Kubernetes 工作負載身分。 | 不應一律綁定 cluster-admin。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 從驗證到可控的多環境交付。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

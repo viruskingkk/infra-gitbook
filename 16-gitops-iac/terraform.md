@@ -1,5 +1,23 @@
 # Terraform：Provider、State、Plan、Apply
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| State | Terraform state | Terraform 記錄資源與配置關聯的狀態資料。 | 可能含敏感資訊，需要保護與鎖定。 |
+| Provider | Terraform provider | Terraform 與平台 API 溝通的外掛。 | AWS、Kubernetes provider。 |
+| Plan | Terraform plan | 預覽基礎架構變更。 | 審核將新增、更新或刪除哪些資源。 |
+| Apply | Terraform apply | 執行 Terraform 變更。 | 依核准 plan 與身份執行。 |
+| Repo | Repository | 儲存庫；保存版本化檔案與歷史。 | GitHub repo。 |
+| CD | Continuous Delivery / Continuous Deployment | 持續交付／持續部署；將已驗證變更送往可發布狀態或自動上線。 | 是否需要人工核准視制度。 |
+| IaC | Infrastructure as Code | 基礎架構即程式碼；以可版本化配置管理基礎設施。 | Terraform module、Ansible playbook。 |
+| Drift | Configuration drift | 配置漂移；實際資源與已宣告配置產生差異。 | 手動改 deployment 導致 OutOfSync。 |
+| CLI | Command-Line Interface | 命令列介面。 | kubectl、aws cli。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** 基礎設施即程式碼與變更審核。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

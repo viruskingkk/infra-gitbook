@@ -1,5 +1,22 @@
 # GitHub 與 GitHub Actions：CI、Artifacts、環境
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| CI | Continuous Integration | 持續整合；頻繁整合及自動驗證變更。 | lint、test、build。 |
+| Runner | Runner | 執行 CI jobs 的程式或執行環境。 | GitLab Runner、GitHub Actions runner。 |
+| Repo | Repository | 儲存庫；保存版本化檔案與歷史。 | GitHub repo。 |
+| PR | Pull Request | 拉取請求；提出變更供審核及合併。 | GitHub PR。 |
+| Artifact | Artifact | 工作產出；可保存的建置或測試結果。 | image、報告或二進位檔案。 |
+| IaC | Infrastructure as Code | 基礎架構即程式碼；以可版本化配置管理基礎設施。 | Terraform module、Ansible playbook。 |
+| YAML | YAML Ain't Markup Language | 常用人類可讀配置格式。 | Kubernetes manifest 與 pipeline。 |
+| OIDC | OpenID Connect | 建立於 OAuth 2.0 之上的身分驗證協定。 | CI 取得支援的聯邦工作負載身份。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** GitHub Repo、PR 與工作流程。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？

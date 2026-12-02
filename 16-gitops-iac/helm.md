@@ -1,5 +1,23 @@
 # Helm：Chart、Values、Release 與 Rollback
 
+## 閱讀前：專業名詞與縮寫解說
+
+| 專業名詞 | 英文全名／名稱 | 中文白話解釋 | 使用情境 |
+| --- | --- | --- | --- |
+| Values | Helm values | Helm chart 的參數輸入。 | 各環境 replicas 或 resource 不同。 |
+| CRD | Custom Resource Definition | 自訂資源定義；擴充 Kubernetes API 類型。 | Operator 用 CRD 管理資料庫。 |
+| CLI | Command-Line Interface | 命令列介面。 | kubectl、aws cli。 |
+| Least privilege | Least privilege | 最小權限原則；只授予完成任務所需權限。 | 限制部署身份只能寫入指定環境。 |
+| K8s | Kubernetes | 容器編排平台；K 與 s 中間有八個字母。 | 管理 Pod、部署、擴縮及服務入口。 |
+| Image | Container image | 容器映像；包含應用與執行環境的封裝模板。 | 用 digest 確認部署版本。 |
+| Namespace | Namespace | 叢集內資源的邏輯命名範圍。 | 可搭配 RBAC/Quota 隔離，但非完整硬安全邊界。 |
+| Secret | Secret | Kubernetes 儲存敏感資料的資源；Base64 不是加密。 | 須搭配 RBAC、加密及輪替。 |
+| PVC | PersistentVolumeClaim | 持久卷申請；工作負載提出的儲存需求。 | 由 StorageClass 或既有 PV 提供。 |
+| Rollout | Rollout | 部署更新逐步推進的過程。 | kubectl rollout status 檢查進度。 |
+
+更多詞彙：[IT 技術專業名詞索引](../28-glossary/README.md)。
+
+
 > **學習目標：** Kubernetes 套件管理與參數化。本文為通用教學及參考架構；不是特定企業內部文件。Lab 指令需先核對版本、平台及授權範圍。
 
 ## 1. 這是什麼？
