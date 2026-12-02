@@ -303,7 +303,7 @@ python3 validate_ipam.py
 
 只做 plan，不需要 apply。Terraform 預期列出 output 變更，AWS ingress_a=10.10.0.0/24、app_a=10.10.10.0/24 等；Python 預期顯示各網段及 PASS。若把 GCP parent 改為 10.10.0.0/16 並同步修改 Python 規劃，Python 應拒絕重疊。這是兩個獨立的教學範例，實際企業 IPAM 應由單一資料來源生成並涵蓋全部實際 route/domain。
 
-注意：沒有在本次工作執行 Terraform CLI 或 Python 原始檔；以上是預期結果，並非已完成實機驗收。
+**實際驗證紀錄（2026-12-02）：** Python 範例以與 GitHub 原始檔相同的 Git blob SHA（fd1018a8b3875029d995b7b65181a1e32b43c1f5）在隔離環境執行：正常配置回傳 PASS；將 GCP 改為 AWS 相同網段的負向測試回傳 FAIL: aws overlaps gcp，exit code 1。Terraform CLI 未安裝，因此未實際執行 init/validate/plan；其輸出仍為預期結果。沒有建立任何雲端資源。
 
 ## 9. 實作 B：六大雲既有資源唯讀盤點
 
