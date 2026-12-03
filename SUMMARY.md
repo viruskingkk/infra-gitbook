@@ -236,3 +236,18 @@
 * [訊息佇列、串流與分散式傳遞 名詞解說](28-glossary/messaging.md)
 * [監控、日誌、告警與可觀測性 名詞解說](28-glossary/observability.md)
 * [Git、交付、自動化、資安與企業 IT 名詞解說](28-glossary/delivery-security.md)
+
+## 29｜Cluster Management 集群與大規模主機治理
+
+* [集群管理入門：Cluster、Quorum、HA、Fencing 與故障域](29-cluster-management/fundamentals.md)
+* [大型主機群管理：CMDB、AWX、Ansible 與千台主機批次治理](29-cluster-management/fleet.md)
+* [虛擬化集群：Proxmox、VMware vSphere、HA 與 VM 遷移](29-cluster-management/virtualization.md)
+* [Kubernetes 集群管理：HA 控制平面、Node Pool、擴縮容與升級](29-cluster-management/kubernetes-lifecycle.md)
+* [etcd 與分散式共識：成員、Leader、Snapshot 與 Quorum 復原](29-cluster-management/etcd-consensus.md)
+* [儲存集群管理：Ceph、vSAN、分散式儲存與容量重建](29-cluster-management/storage.md)
+* [Linux 與 Windows 服務集群：Pacemaker、Corosync、WSFC](29-cluster-management/service-ha.md)
+* [DB、NoSQL 與 MQ 集群統一維運：複寫、分片、選主與資料保護](29-cluster-management/data-mq.md)
+* [多集群管理：Rancher、GitOps、地端與六大公有雲](29-cluster-management/multi-cluster.md)
+* [集群維運 Runbook：巡檢、維護、擴容、監控、升級與事故管理](29-cluster-management/operations.md)
+* [集群管理實戰 Lab：Quorum、N+1 容量與批次停損計算](29-cluster-management/lab.md)
+* [集群管理專業名詞索引與常見混淆](29-cluster-management/glossary.md)

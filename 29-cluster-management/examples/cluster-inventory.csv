@@ -1,0 +1,2 @@
+cluster_id,platform,environment,site,failure_domain,owner,version,node_count,voting_members,backup_policy,slo,maintenance_window,status
+lab-example,kubernetes,lab,example-site,example-rack,lab-owner,TO_VERIFY,3,1,TO_DEFINE,TO_DEFINE,TO_DEFINE,NOT_TESTED

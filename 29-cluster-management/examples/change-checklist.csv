@@ -1,0 +1,12 @@
+phase,check,expected,observed,status,owner,evidence
+pre,identity_and_target,approved,,NOT_TESTED,,
+pre,quorum,healthy,,NOT_TESTED,,
+pre,capacity,approved_headroom,,NOT_TESTED,,
+pre,replication,within_approved_limit,,NOT_TESTED,,
+pre,backup_restore,verified,,NOT_TESTED,,
+pre,business_baseline,healthy,,NOT_TESTED,,
+change,canary,approved_result,,NOT_TESTED,,
+post,membership,expected,,NOT_TESTED,,
+post,storage_and_replication,healthy,,NOT_TESTED,,
+post,business,passed,,NOT_TESTED,,
+post,audit_and_reconciliation,complete,,NOT_TESTED,,

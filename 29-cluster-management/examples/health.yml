@@ -1,0 +1,20 @@
+---
+- name: Read-only fleet health lab
+  hosts: lab
+  gather_facts: false
+  serial: 2
+  any_errors_fatal: true
+  tasks:
+    - name: Read uptime
+      ansible.builtin.command: uptime
+      changed_when: false
+      register: uptime_result
+    - name: Read filesystem capacity
+      ansible.builtin.command: df -hP
+      changed_when: false
+      register: disk_result
+    - name: Show evidence
+      ansible.builtin.debug:
+        msg:
+          - "{{ uptime_result.stdout }}"
+          - "{{ disk_result.stdout_lines }}"
