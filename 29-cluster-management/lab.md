@@ -85,3 +85,18 @@ if __name__ == "__main__":
 
 ## 5. 學習延伸
 進一步完成 [kind/PDB Lab](kubernetes-lifecycle.md)、[AWX/Ansible 唯讀練習](fleet.md)、[PostgreSQL 與 Redis 複寫](data-mq.md)。本頁的計算結果不等同實際可排程、可用性、資料一致性或容量驗收。
+
+## 6. 實際程式驗證（2026-12-03）
+
+以 Git blob SHA `04fef6418a142069845e56c8c837c96fdc5adcf4` 相同的 Python 原始檔在隔離環境執行，六項測試均符合預期：
+
+| 情境 | Exit code | 結果 |
+|---|---:|---|
+| 預設三票失去一票、容量充足 | 0 | PASS |
+| 三票失去兩票 | 1 | 正確拒絕 |
+| CPU 需求 120 vCPU | 1 | 正確拒絕 |
+| RAM 需求 450 GiB | 1 | 正確拒絕 |
+| 五票失去兩票、容量充足 | 0 | PASS |
+| 投票成員數為零 | 2 | 正確拒絕無效參數 |
+
+僅驗證離線數學模型與 CLI 結果；沒有連線到任何正式主機，也未啟動 kind、Ansible、Proxmox、Ceph 或其他集群。
