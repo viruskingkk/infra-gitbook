@@ -1,0 +1,27 @@
+parameters:
+- name: environment
+  type: string
+jobs:
+- deployment: VerifyLabArtifact
+  environment: ${{ parameters.environment }}
+  strategy:
+    runOnce:
+      deploy:
+        steps:
+        - download: none
+        - bash: |
+            set -euo pipefail
+            mkdir -p "$(Agent.TempDirectory)/ado-lab-$(System.JobId)"
+          displayName: Prepare isolated download directory
+        - task: DownloadBuildArtifacts@0
+          inputs:
+            buildType: current
+            downloadType: single
+            artifactName: release
+            downloadPath: '$(Agent.TempDirectory)/ado-lab-$(System.JobId)'
+        - bash: |
+            set -euo pipefail
+            cd "$(Agent.TempDirectory)/ado-lab-$(System.JobId)/release"
+            sha256sum -c SHA256SUMS
+            cat app.txt
+          displayName: Verify artifact only (no real deployment)

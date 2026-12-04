@@ -251,3 +251,13 @@
 * [集群維運 Runbook：巡檢、維護、擴容、監控、升級與事故管理](29-cluster-management/operations.md)
 * [集群管理實戰 Lab：Quorum、N+1 容量與批次停損計算](29-cluster-management/lab.md)
 * [集群管理專業名詞索引與常見混淆](29-cluster-management/glossary.md)
+
+## 30｜Azure DevOps 企業交付與離線 CI/CD
+
+* [Azure DevOps 企業導入：Services、Server、Repos、Pipeline 與交付治理](30-azure-devops/overview.md)
+* [Classic 與 YAML Pipeline：模板化、四環境部署、簽核與回滾](30-azure-devops/pipelines.md)
+* [Azure Repos、Branch Policies 與 SVN 轉 Git 遷移 SOP](30-azure-devops/repos-migration.md)
+* [Self-hosted Agents：Windows、Linux、Pool、離線準備及異常排查](30-azure-devops/agents.md)
+* [無外網建置：Azure Artifacts、Nexus、Harbor、NuGet、Maven 與 npm](30-azure-devops/offline-build.md)
+* [Windows IIS、Linux 與 Kubernetes 自動部署與回復設計](30-azure-devops/deployment.md)
+* [DevSecOps、Quality Gate、建置失敗排查與客戶技術輔導](30-azure-devops/security-troubleshooting.md)

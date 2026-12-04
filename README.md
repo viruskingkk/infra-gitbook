@@ -16,7 +16,7 @@ flowchart LR
 
 ```
 
-目前收錄 **163 篇技術文章、Lab 與名詞索引**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
+目前收錄 **170 篇技術文章、Lab 與名詞索引**，原有實務案例保留，新增多雲、Windows、自動化、網路、HA 與進階演練。
 
 | 我想學習 | 從這裡開始 |
 | --- | --- |
@@ -27,6 +27,7 @@ flowchart LR
 | MQ | [MQ 選型](11-messaging/selection.md) |
 | 日誌、監控 | [Logging 架構](12-logging/architecture.md)、[監控整合 Lab](19-labs/monitoring.md) |
 | Proxy / LB | [Nginx](14-network/nginx.md)、[HAProxy](14-network/haproxy.md)、[AWS ELB](14-network/aws-elb.md) |
+| Azure DevOps 企業交付 | [ADO 入門](30-azure-devops/overview.md)、[Classic / YAML Pipeline](30-azure-devops/pipelines.md)、[離線建置](30-azure-devops/offline-build.md) |
 | CI/CD / GitOps / IaC | [Git](15-git-ci/git.md)、[Argo CD](16-gitops-iac/argocd.md)、[實作 Lab](19-labs/ci-iac.md) |
 | 安全與治理 | [IAM](17-security/iam.md)、[資安事故](17-security/incident-security.md) |
 | 六大雲端與混合雲 | [多雲選型](20-cloud/multi-cloud.md)、[混合雲專線](20-cloud/hybrid-network.md)、[FinOps](20-cloud/finops.md) |

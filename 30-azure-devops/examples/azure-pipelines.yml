@@ -1,0 +1,45 @@
+trigger: none
+pool:
+  name: Lab-Linux
+stages:
+- stage: Build
+  jobs:
+  - job: BuildLab
+    steps:
+    - checkout: self
+    - bash: |
+        set -euo pipefail
+        mkdir -p "$(Build.ArtifactStagingDirectory)/release"
+        cd "$(Build.ArtifactStagingDirectory)/release"
+        printf 'handbook build %s\n' "$(Build.BuildId)" > app.txt
+        sha256sum app.txt > SHA256SUMS
+      displayName: Build demonstration artifact
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/release'
+        ArtifactName: release
+        publishLocation: Container
+- stage: Dev
+  dependsOn: Build
+  jobs:
+  - template: templates/deploy.yml
+    parameters:
+      environment: lab-dev
+- stage: Test
+  dependsOn: Dev
+  jobs:
+  - template: templates/deploy.yml
+    parameters:
+      environment: lab-test
+- stage: UAT
+  dependsOn: Test
+  jobs:
+  - template: templates/deploy.yml
+    parameters:
+      environment: lab-uat
+- stage: Prod
+  dependsOn: UAT
+  jobs:
+  - template: templates/deploy.yml
+    parameters:
+      environment: lab-prod
