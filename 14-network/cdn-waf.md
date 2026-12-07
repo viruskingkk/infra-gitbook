@@ -66,3 +66,13 @@ Ingress/Gateway 為來源入口；配置可信代理、TLS 與僅授權來源的
 - [產品／技術官方文件](https://developers.cloudflare.com/fundamentals/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### CDN Cache Hit / Miss
+
+![CDN Cache Hit / Miss](../.gitbook/assets/lab-cdn.svg)
+
+[開啟互動播放器：CDN Cache Hit / Miss](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#cdn) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Cache Hit：有效物件可由 Edge 直接回應，不需回源；個人化內容仍須依正確快取政策處理。
