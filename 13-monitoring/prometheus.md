@@ -74,3 +74,13 @@ Targets UP；測試 query 與告警規則。不同版本 metric 名稱可能不�
 - [產品／技術官方文件](https://prometheus.io/docs/introduction/overview/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### Prometheus 告警處理
+
+![Prometheus 告警處理](../.gitbook/assets/lab-monitor.svg)
+
+[開啟互動播放器：Prometheus 告警處理](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#monitor) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Scrape 失敗：檢查 target、網路與 exporter；可用 up 指標告警，但通知本身不等於故障根因。
