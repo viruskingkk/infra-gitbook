@@ -261,3 +261,7 @@
 * [無外網建置：Azure Artifacts、Nexus、Harbor、NuGet、Maven 與 npm](30-azure-devops/offline-build.md)
 * [Windows IIS、Linux 與 Kubernetes 自動部署與回復設計](30-azure-devops/deployment.md)
 * [DevSecOps、Quality Gate、建置失敗排查與客戶技術輔導](30-azure-devops/security-troubleshooting.md)
+
+## 31｜互動式技術實驗室
+
+* [10 個架構動畫、故障模擬與語音解說](31-interactive-labs/README.md)
