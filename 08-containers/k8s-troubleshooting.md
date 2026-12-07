@@ -78,3 +78,13 @@ kubectl -n handbook-lab rollout history deployment/demo-web
 - [產品／技術官方文件](https://kubernetes.io/docs/tasks/debug/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### Kubernetes 滾動更新與回滾
+
+![Kubernetes 滾動更新與回滾](../.gitbook/assets/lab-rollout.svg)
+
+[開啟互動播放器：Kubernetes 滾動更新與回滾](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#rollout) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** v2 readiness 失敗：更新停滯，檢查 Events / logs；確認資料與配置相容後人工回滾，並驗證舊版本。
