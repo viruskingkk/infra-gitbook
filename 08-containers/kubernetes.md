@@ -147,3 +147,21 @@ kubectl -n handbook-lab delete deployment broken-demo
 等待事件後預期錯誤為 ErrImagePull/ImagePullBackOff；若網路或 registry 無法存取，修復後也可能失敗，需依事件排查。學習如何保留證據而非重啟全叢集。完成後只在確認無需保留測試資料時執行 kind delete cluster --name handbook。
 
 官方：[Probe](https://kubernetes.io/docs/concepts/workloads/pods/probes/) · [Rolling update](https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/)。本次未建立 kind 叢集。
+
+## 互動動畫與故障演練
+
+### Kubernetes 流量轉發
+
+![Kubernetes 流量轉發](../.gitbook/assets/lab-traffic.svg)
+
+[開啟互動播放器：Kubernetes 流量轉發](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#traffic) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Pod 1 NotReady：端點更新後，正常新流量改由 Ready Pod 2 承接；既有連線不保證無中斷。
+
+### Kubernetes HPA 自動擴縮容
+
+![Kubernetes HPA 自動擴縮容](../.gitbook/assets/lab-hpa.svg)
+
+[開啟互動播放器：Kubernetes HPA 自動擴縮容](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#hpa) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Metrics 缺失時不能按此簡式計算；檢查 metrics API、資源 requests 與 HPA conditions。
