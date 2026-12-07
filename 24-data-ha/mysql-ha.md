@@ -79,3 +79,13 @@ SELECT @@GLOBAL.gtid_executed;
 - [Linux 故障排查](../01-foundations/linux-diagnostics.md)
 - [事件應變](../04-reliability/incident-response.md)
 - [備份與 DR](../04-reliability/backup-dr.md)
+
+## 互動動畫與故障演練
+
+### MySQL 主從複寫與切換
+
+![MySQL 主從複寫與切換](../.gitbook/assets/lab-mysql.svg)
+
+[開啟互動播放器：MySQL 主從複寫與切換](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#mysql) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Primary 故障：先隔離舊主，檢查候選副本 GTID 與 lag，核准升主並切換連線；可能遺失未複寫資料。
