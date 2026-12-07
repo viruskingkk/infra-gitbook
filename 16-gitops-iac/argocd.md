@@ -68,3 +68,13 @@ Argo CD 本身部署在 K8s；設定 AppProject、destination、repo credentials
 - [產品／技術官方文件](https://argo-cd.readthedocs.io/en/stable/getting_started/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### Argo CD GitOps 同步
+
+![Argo CD GitOps 同步](../.gitbook/assets/lab-argocd.svg)
+
+[開啟互動播放器：Argo CD GitOps 同步](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#argocd) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Sync 失敗：查看 Application conditions、事件、RBAC；修正 Git 或權限後重試，不盲目 prune。
