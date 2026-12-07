@@ -79,3 +79,13 @@ pin provider/module、remote state 加密/鎖定、review plan、drift detection
 - [產品／技術官方文件](https://developer.hashicorp.com/terraform/docs)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### Terraform 自助式 EKS
+
+![Terraform 自助式 EKS](../.gitbook/assets/lab-terraform.svg)
+
+[開啟互動播放器：Terraform 自助式 EKS](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#terraform) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Plan 含非預期 destroy：停止審核；確認 state、resource address 與變更原因，不執行 apply。
