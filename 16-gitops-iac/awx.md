@@ -73,3 +73,13 @@ AWX Operator 管理服務部署及升級；設定 execution environments、insta
 - [產品／技術官方文件](https://ansible.readthedocs.io/projects/awx-operator/en/latest/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### AWX 千台主機批次治理
+
+![AWX 千台主機批次治理](../.gitbook/assets/lab-awx.svg)
+
+[開啟互動播放器：AWX 千台主機批次治理](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#awx) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** Canary 失敗超過停損門檻：中止後續批次，檢查主機與 Playbook，不自動全量重跑。
