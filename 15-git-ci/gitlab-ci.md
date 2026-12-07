@@ -73,3 +73,13 @@ GitLab Runner Kubernetes executor 需受限 ServiceAccount、namespace、resourc
 - [產品／技術官方文件](https://docs.gitlab.com/ci/)
 - [Linux 主機排查](../01-foundations/linux-diagnostics.md)
 - [事故應變](../04-reliability/incident-response.md)
+
+## 互動動畫與故障演練
+
+### GitLab CI/CD 四環境交付
+
+![GitLab CI/CD 四環境交付](../.gitbook/assets/lab-gitlab.svg)
+
+[開啟互動播放器：GitLab CI/CD 四環境交付](https://viruskingkk.github.io/cloudforge-web/demos/knowledge-lab/#gitlab) · [完整動畫課程索引](../31-interactive-labs/README.md)
+
+**觀察重點：** 測試失敗：禁止推進部署，保留測試證據；修正後重新執行 pipeline。
